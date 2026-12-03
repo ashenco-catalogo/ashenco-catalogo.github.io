@@ -53,6 +53,12 @@ h1,h2,h3,.hf{font-family:var(--hf);letter-spacing:-.045em;line-height:1}
 .hero .tx{position:absolute;left:0;right:0;bottom:8%;z-index:2;text-align:center;color:#fff;padding:0 18px}
 .hero .tx small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
 .hero .tx h2{font-weight:500;font-size:clamp(60px,11vw,160px);margin:0 0 24px;line-height:.92}
+.rsp{position:relative;width:300px;max-width:100%;height:86px;margin:0 auto 22px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}
+.rsp b{font-family:var(--hf);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.rsp small{margin:6px 0 0!important;font-size:12px!important;text-transform:none!important;letter-spacing:0!important;color:#555}
+.rsp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .4s}
+.rsp.done canvas{opacity:0;pointer-events:none}
+.dsc{display:flex;justify-content:space-between;padding:10px 0 0;color:var(--sale)}
 .hero .tx a{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 30px;background:#fff;color:#111;font-size:15px;font-weight:500}
 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:34px var(--g) 14px}
 .bar h2{font-weight:500;font-size:30px;margin:0}
@@ -335,6 +341,25 @@ const sizesOf=p=>(p.o&&p.o.length&&!(p.tallas&&p.tallas.length&&/manga|blanco|ne
 const colsOf=p=>{const m=p.cf||{},o=[];fs(p).forEach(f=>{const c=m[f];if(c&&!o.includes(c))o.push(c)});return o};
 const photoOf=(p,c)=>(c&&fs(p).find(f=>(p.cf||{})[f]===c))||fs(p)[0];
 const B2=()=>(D&&D.brand)||{};
+const T0=(()=>{let t=ls('ac-t0',0);if(!t){t=Date.now();lss('ac-t0',t)}return t})();
+const RS=()=>{const r=B2().raspa;if(r===false)return null;const o=Object.assign({codigo:'DROP10',pct:10,dias:3},r||{});o.fin=T0+o.dias*864e5;return Date.now()<o.fin?o:null};
+const DSC=()=>{const o=RS();return o&&ls('ac-rsp',0)?o:null};
+const net=t=>{const o=DSC();return o?Math.round(t*(100-o.pct)/100/100)*100:t};
+const left=o=>{const ms=o.fin-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'};
+function raspa(){
+ const box=document.querySelector('.rsp');if(!box)return;const o=RS();
+ const done=()=>{box.classList.add('done');lss('ac-rsp',1);box.querySelector('small').textContent=o.pct+'% menos en todo tu pedido · vence en '+left(o)};
+ if(ls('ac-rsp',0)){done();return}
+ const cv=box.querySelector('canvas'),r=box.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;
+ const x=cv.getContext('2d');x.scale(dp,dp);x.fillStyle='#b9b6b0';x.fillRect(0,0,r.width,r.height);
+ for(let i=0;i<900;i++){x.fillStyle=Math.random()<.5?'#cfccc6':'#a7a49e';x.fillRect(Math.random()*r.width,Math.random()*r.height,1.5,1.5)}
+ x.fillStyle='#111';x.font='600 17px "Inter Tight",Helvetica,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Raspa aquí y gana tu descuento',r.width/2,r.height/2);
+ x.globalCompositeOperation='destination-out';let on=false,n=0;
+ const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ const draw=e=>{if(!on)return;const[a,c]=pt(e);x.beginPath();x.arc(a,c,20,0,7);x.fill();if(++n%12===0){const d=x.getImageData(0,0,cv.width,cv.height).data;let k=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]===0)k++}if(k/t>.5){done();track('raspa',{})}}};
+ cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);draw(e)});cv.addEventListener('pointermove',draw);
+ ['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>on=false));
+}
 const fs=p=>(p.fs&&p.fs.length?p.fs:[p.f]).filter(Boolean);
 const LET=['XS','S','M','L','XL','XXL'];
 /* Talla: estimación por estatura, peso y cómo le gusta que quede */
@@ -393,7 +418,7 @@ function render(){
  const heroImgs=(B.hero&&B.hero.length?B.hero:prods.filter(p=>p.c==='Inferiores').slice(0,4).map(p=>fs(p)[0])).slice(0,4);
  const hn=heroImgs.length,hd=3;
  $('hero').innerHTML=heroImgs.map((src,i)=>{const id=own(src);return '<a class="sl" href="'+(id?'#p/'+encodeURIComponent(id):'#catalogo')+'" style="'+(hn===1?'opacity:1;animation:none':'animation-duration:'+(hn*hd)+'s;animation-delay:'+(i*hd)+'s')+'"><img src="'+esc(src)+'" alt="" width="1100" height="1100"'+(i?' loading="lazy"':' fetchpriority="high"')+'></a>'}).join('')
-  +'<div class="tx"><small>'+esc(B.heroKicker||'Unidades limitadas · Pagas al recibir')+'</small><h2 class="hf">'+esc(B.heroTitulo||'Nuevo drop')+'</h2><a href="#catalogo">'+esc(B.heroBoton||'Ver el drop')+'</a></div>';
+  +'<div class="tx"><small>'+esc(B.heroKicker||'Unidades limitadas · Pagas al recibir')+'</small><h2 class="hf">'+esc(B.heroTitulo||'Nuevo drop')+'</h2>'+(RS()?'<div class="rsp"><b>'+esc(RS().codigo)+'</b><small>'+RS().pct+'% menos en todo tu pedido</small><canvas aria-label="Raspa para ver tu código de descuento"></canvas></div>':'')+'<a href="#catalogo">'+esc(B.heroBoton||'Ver el drop')+'</a></div>';
  $('manp').textContent=B.manifiesto||'';if(B.cambios){$('fqc').hidden=false;$('fqct').textContent=B.cambios}
  const so=B.social||{};$('fnav').insertAdjacentHTML('beforeend',Object.keys(so).filter(k=>so[k]).map(k=>'<a href="'+esc(so[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>').join(''));
  const num=String(WA).replace(/^57/,'');$('wanum').textContent=num.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
@@ -401,7 +426,7 @@ function render(){
  const ld={'@context':'https://schema.org','@type':'ItemList','itemListElement':ALL.filter(p=>p.sec!=='reserva').map((p,i)=>({'@type':'ListItem','position':i+1,'item':{'@type':'Product','name':p.n,'image':'https://ashenco-catalogo.github.io/'+(p.f||''),'description':p.d||p.n,'brand':{'@type':'Brand','name':'ashen co.'},'offers':{'@type':'Offer','price':p.p,'priceCurrency':'COP','availability':'https://schema.org/InStock','url':'https://ashenco-catalogo.github.io/#p/'+p.id}}}))};
  const sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
  const dr=B.cuenta;if(dr&&dr.fecha){const T=new Date(dr.fecha).getTime(),a=$('ann'),tick=()=>{const ms=T-Date.now();if(ms<=0){a.textContent=dr.listo||'El nuevo drop ya está disponible';clearInterval(tick.i);return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);a.textContent=(dr.texto||'Próximo drop en')+' '+(d?d+'d ':'')+h+'h '+m+'m'};tick();tick.i=setInterval(tick,30000)}
- updBag();route();
+ raspa();updBag();route();
 }
 function sideCols(){
  const p=CUR,cs=colsOf(p);if(cs.length<2)return '';
@@ -444,7 +469,7 @@ const fitTxt=()=>FIT&&FIT.h&&FIT.w?' (mido '+FIT.h+' cm y peso '+FIT.w+' kg)':''
 const itemTxt=(p,s,c)=>p.n+(c?' · color '+c:'')+(s?' · talla '+s:'')+' · '+cop(p.p);
 function buyNow(){
  if(needSize())return;const p=CUR;
- const t=p.sec==='reserva'?'Hola ashen co. 👋 Quiero reservar: '+itemTxt(p,CURS,CURC)+'. ¿Cómo la aparto?':'Hola ashen co. 👋 Pedido '+code()+'\n• '+itemTxt(p,CURS,CURC)+fitTxt()+'\nPago: contraentrega\n\nMi nombre, ciudad y dirección: ';
+ const t=p.sec==='reserva'?'Hola ashen co. 👋 Quiero reservar: '+itemTxt(p,CURS,CURC)+'. ¿Cómo la aparto?':'Hola ashen co. 👋 Pedido '+code()+'\n• '+itemTxt(p,CURS,CURC)+fitTxt()+(DSC()?'\nCódigo '+DSC().codigo+' (−'+DSC().pct+'%): total '+cop(net(+p.p||0)):'')+'\nPago: contraentrega\n\nMi nombre, ciudad y dirección: ';
  track('begin_checkout',{value:p.p,currency:'COP',item_name:p.n});openWA(t);
 }
 function addCur(){if(needSize())return;SEL.push({id:CUR.id,s:CURS||'',c:CURC||''});lss('ac-sel',SEL);updBag();openBag(true);document.querySelectorAll('.bagb').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')});track('add_to_cart',{item_name:CUR.n,value:CUR.p,currency:'COP'})}
@@ -453,7 +478,7 @@ function updBag(){
  const L=lines(),n=L.length,tot=L.reduce((a,x)=>a+(+x.p.p||0),0);
  $('bagn').textContent=n;document.querySelectorAll('.bn').forEach(e=>e.textContent=n);document.querySelectorAll('.bagb').forEach(b=>b.classList.toggle('has',n>0));
  $('bagbar').classList.toggle('on',n>0);$('wa').style.display=n>0?'none':'';
- $('bagt').textContent='Tu carrito · '+n+(n===1?' prenda':' prendas')+' · '+cop(tot);
+ $('bagt').textContent='Tu carrito · '+n+(n===1?' prenda':' prendas')+' · '+cop(net(tot));
 }
 function openD(id){['bag','fit','menu'].forEach(k=>$(k).classList.toggle('on',k===id));$('ov').classList.add('on')}
 function closeD(){['bag','fit','menu'].forEach(k=>$(k).classList.remove('on'));$('ov').classList.remove('on')}
@@ -461,12 +486,12 @@ function openBag(added){
  const L=lines(),tot=L.reduce((a,x)=>a+(+x.p.p||0),0),f=ls('ac-f',{});
  $('bag').innerHTML='<div class="dh"><b>'+(added?'✓ Agregado al carrito':'Tu carrito ('+L.length+')')+'</b><button type="button" data-x>Cerrar</button></div><div class="db">'+
  (L.length?shipTxt(L.length)+L.map(x=>'<div class="line"><div class="ph"><img src="'+esc(photoOf(x.p,x.c)||'')+'" alt=""></div><div>'+esc(x.p.n)+'<small>'+(x.c?esc(x.c)+' · ':'')+(x.s?'Talla '+esc(x.s)+' · ':'')+cop(x.p.p)+'</small></div><button type="button" data-rm="'+x.i+'">Quitar</button></div>').join('')+
- sugTxt(L)+'<div class="tot"><span>Total prendas</span><span>'+cop(tot)+'</span></div><p class="note" style="margin:0 0 8px">El envío se confirma por WhatsApp según tu ciudad.</p>'+
+ sugTxt(L)+(DSC()?'<div class="dsc"><span>Código '+esc(DSC().codigo)+' (−'+DSC().pct+'%) · vence en '+left(DSC())+'</span><span>−'+cop(tot-net(tot))+'</span></div>':'')+'<div class="tot"><span>Total prendas</span><span>'+cop(net(tot))+'</span></div><p class="note" style="margin:0 0 8px">El envío se confirma por WhatsApp según tu ciudad.</p>'+
  '<div class="fld"><label for="fn">Nombre</label><input id="fn" autocomplete="name" value="'+esc(f.n||'')+'"></div>'+
  '<div class="fld"><label for="fc">Ciudad</label><input id="fc" autocomplete="address-level2" value="'+esc(f.c||'')+'"></div>'+
  '<div class="fld"><label for="fd">Dirección</label><input id="fd" autocomplete="street-address" value="'+esc(f.d||'')+'"></div>'+
  '<div class="fld"><label for="fp">Pago</label><select id="fp"><option>Contraentrega</option><option'+(f.p==='Pago anticipado'?' selected':'')+'>Pago anticipado</option></select></div></div>'+
- '<div class="df"><button class="btn" type="button" data-send>'+WAI+'Finalizar pedido por WhatsApp · '+cop(tot)+'</button><button class="wad" type="button" data-x style="width:100%;justify-content:center">Seguir comprando</button><p class="note">Se abre WhatsApp con tu pedido escrito. Aquí no se cobra nada.</p></div>'
+ '<div class="df"><button class="btn" type="button" data-send>'+WAI+'Finalizar pedido por WhatsApp · '+cop(net(tot))+'</button><button class="wad" type="button" data-x style="width:100%;justify-content:center">Seguir comprando</button><p class="note">Se abre WhatsApp con tu pedido escrito. Aquí no se cobra nada.</p></div>'
  :'<p class="empty" style="padding-left:0">Tu carrito está vacío.</p><a class="btn" href="#catalogo" data-x>Ver catálogo</a></div>');
  openD('bag');
 }
@@ -481,7 +506,7 @@ function send(){
  const miss=['fn','fc','fd'].filter(id=>!v(id));['fn','fc','fd'].forEach(id=>$(id).parentNode.classList.toggle('bad',miss.includes(id)));
  if(miss.length){$(miss[0]).focus();toast('Completa nombre, ciudad y dirección');return}
  const g=+(B2().envioGratis||0);
- openWA('Hola ashen co. 👋 Pedido '+code()+'\n'+L.map((x,i)=>(i+1)+'. '+itemTxt(x.p,x.s,x.c)).join('\n')+'\nTotal prendas: '+cop(tot)+(g&&L.length>=g?' (envío gratis)':'')+(fitTxt()?'\nMedidas:'+fitTxt().replace(/[()]/g,''):'')+'\n\nNombre: '+f.n+'\nCiudad: '+f.c+'\nDirección: '+f.d+'\nPago: '+f.p);
+ openWA('Hola ashen co. 👋 Pedido '+code()+'\n'+L.map((x,i)=>(i+1)+'. '+itemTxt(x.p,x.s,x.c)).join('\n')+(DSC()?'\nSubtotal: '+cop(tot)+'\nCódigo '+DSC().codigo+' (−'+DSC().pct+'%): −'+cop(tot-net(tot)):'')+'\nTotal prendas: '+cop(net(tot))+(g&&L.length>=g?' (envío gratis)':'')+(fitTxt()?'\nMedidas:'+fitTxt().replace(/[()]/g,''):'')+'\n\nNombre: '+f.n+'\nCiudad: '+f.c+'\nDirección: '+f.d+'\nPago: '+f.p);
  track('begin_checkout',{value:tot,currency:'COP'});
 }
 function openFit(){
