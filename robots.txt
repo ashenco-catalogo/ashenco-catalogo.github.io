@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /editar.html
+Disallow: /inventario.html
+
+Sitemap: https://ashenco-catalogo.github.io/sitemap.xml
