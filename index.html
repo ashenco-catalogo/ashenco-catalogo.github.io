@@ -45,7 +45,7 @@ h1,h2,h3,.hf{font-family:var(--hf);letter-spacing:-.045em;line-height:1}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hd .r{display:flex;justify-content:flex-end;gap:18px}
 .mbtn{display:none}
-.hero{position:relative;isolation:isolate;background:#111;color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:40px;padding:56px 5vw;min-height:calc(100svh - 96px);max-height:980px;overflow:hidden}
+.hero{position:relative;isolation:isolate;background:#111;color:#fff;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;padding-bottom:9vh!important;align-items:center;gap:40px;padding:56px 5vw;min-height:calc(100svh - 96px);max-height:980px;overflow:hidden}
 .hero .tx small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;color:#bdbdbd}
 .hero .tx h2{font-weight:500;font-size:clamp(58px,8.5vw,140px);margin:0 0 18px;line-height:.92}
 .hero .tx p{font-size:17px;line-height:1.45;max-width:30ch;margin:0 0 22px;color:#ddd}
@@ -421,7 +421,7 @@ function render(){
  $('hero').innerHTML='<div class="bg">'+bg+'</div><div class="tx"><small>'+esc(hdl?'Síguenos '+hdl:(B.heroKicker||'Unidades limitadas'))+'</small><h2 class="hf">'+esc(B.heroTitulo||'Nuevo drop')+'</h2><p>'+esc(B.heroTexto||'Lo mostramos en vivo en TikTok e Instagram. Aquí lo pides con precio y talla, y pagas cuando te llega.')+'</p>'
   +(RS()?'<div><div class="cod"><b>'+esc(RS().codigo)+'</b><span></span></div></div>':'')
   +'<div class="bs"><a class="w" href="#catalogo">'+esc(B.heroBoton||'Ver el drop')+'</a>'+(so.TikTok?'<a href="'+esc(so.TikTok)+'" target="_blank" rel="noopener">'+TT+'TikTok</a>':'')+(so.Instagram?'<a href="'+esc(so.Instagram)+'" target="_blank" rel="noopener">'+IG+'Instagram</a>':'')+'</div></div>'
-  +'<div class="phn">'+scr+'<div class="top">'+esc(B.nombre||'ashen co.')+'</div><div class="ic">'+SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')+SV('<path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/>')+SV('<path d="M4 12l16-8-6 16-3-7z"/>')+'</div><div class="ui"><b>'+esc(hdl||'ashen co.')+'</b>'+esc(B.heroTitulo||'Nuevo drop')+' · link en el perfil</div></div>';
+  ;
  $('manp').textContent=B.manifiesto||'';if(B.cambios){$('fqc').hidden=false;$('fqct').textContent=B.cambios}
  $('fnav').insertAdjacentHTML('beforeend',Object.keys(so).filter(k=>so[k]).map(k=>'<a href="'+esc(so[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>').join(''));
  const num=String(WA).replace(/^57/,'');$('wanum').textContent=num.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
