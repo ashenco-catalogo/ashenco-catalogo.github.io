@@ -186,6 +186,11 @@ footer{grid-template-columns:minmax(0,1fr)}
 .meta .p{text-align:left}
 .meta .n{white-space:normal}
 }
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.col{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);padding:4px 10px 4px 4px;font-size:13px;background:#fff}
+.col span.sw{width:34px;height:34px;background:var(--ph);display:block}.col img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.col[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cc{display:block;color:var(--mu);font-size:12px}
 .trust{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:13px;color:#444}
 .trust li::before{content:"✓ ";color:var(--ink)}
 .eta{margin:14px 0 0;font-size:13px;padding:10px 12px;background:var(--ph)}
@@ -284,7 +289,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const cop=n=>'$'+Number(n||0).toLocaleString('es-CO');
 const CATN={Inferiores:'Pantalones',Superiores:'Camisetas'};
 const WAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/></svg>';
-let SY=0,D=null,ALL=[],BYID={},WA='573044453947',F='all',SEL=[],CUR=null,CURS=null,FIT=null;
+let SY=0,D=null,ALL=[],BYID={},WA='573044453947',F='all',SEL=[],CUR=null,CURS=null,CURC=null,FIT=null;
 const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 SEL=ls('ac-sel',[]);FIT=ls('ac-fit',null);
@@ -298,6 +303,8 @@ function shipTxt(n){const g=+((D&&D.brand&&D.brand.envioGratis)||0);if(!g)return
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 function track(ev,p){try{if(window.gtag)gtag('event',ev,p||{})}catch(e){}}
 const sizesOf=p=>(p.o&&p.o.length&&!(p.tallas&&p.tallas.length&&/manga|blanco|negro/i.test(p.o.join(' ')))?p.o:(p.tallas||p.o||[])).map(String);
+const colsOf=p=>{const m=p.cf||{},o=[];fs(p).forEach(f=>{const c=m[f];if(c&&!o.includes(c))o.push(c)});return o};
+const photoOf=(p,c)=>(c&&fs(p).find(f=>(p.cf||{})[f]===c))||fs(p)[0];
 const B2=()=>(D&&D.brand)||{};
 const fs=p=>(p.fs&&p.fs.length?p.fs:[p.f]).filter(Boolean);
 const LET=['XS','S','M','L','XL','XXL'];
@@ -333,7 +340,7 @@ function card(p){
  return '<a class="card" href="#p/'+encodeURIComponent(p.id)+'"><div class="ph">'+tag(p)+
  (a?'<img class="a'+(b?' two':'')+'" src="'+esc(a)+'" alt="'+esc(p.n)+'" loading="lazy" decoding="async" width="1100" height="1100">':'')+
  (b?'<img class="b" src="'+esc(b)+'" alt="" loading="lazy" decoding="async" width="1100" height="1100">':'')+
- '<span class="plus" aria-hidden="true">+</span></div><div class="meta"><span class="n">'+esc(p.n)+'</span><span class="p">'+price(p)+'</span></div></a>';
+ '<span class="plus" aria-hidden="true">+</span></div><div class="meta"><span class="n">'+esc(p.n)+(colsOf(p).length>1?'<span class="cc">'+colsOf(p).length+' colores</span>':'')+'</span><span class="p">'+price(p)+'</span></div></a>';
 }
 function renderGrid(){
  const list=ALL.filter(p=>p.sec==='productos'&&(F==='all'||p.c===F));
@@ -358,8 +365,16 @@ function render(){
  if(B.ga&&/^G-[A-Z0-9]+$/.test(B.ga)){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+B.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',B.ga)}
  const ld={'@context':'https://schema.org','@type':'ItemList','itemListElement':ALL.filter(p=>p.sec!=='reserva').map((p,i)=>({'@type':'ListItem','position':i+1,'item':{'@type':'Product','name':p.n,'image':'https://ashenco-catalogo.github.io/'+(p.f||''),'description':p.d||p.n,'brand':{'@type':'Brand','name':'ashen co.'},'offers':{'@type':'Offer','price':p.p,'priceCurrency':'COP','availability':'https://schema.org/InStock','url':'https://ashenco-catalogo.github.io/#p/'+p.id}}}))};
  const sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
- const dr=B.drop;if(dr&&dr.fecha){const T=new Date(dr.fecha).getTime(),a=$('ann'),tick=()=>{const ms=T-Date.now();if(ms<=0){a.textContent=dr.listo||'El nuevo drop ya está disponible';clearInterval(tick.i);return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);a.textContent=(dr.texto||'Próximo drop en')+' '+(d?d+'d ':'')+h+'h '+m+'m'};tick();tick.i=setInterval(tick,30000)}
+ const dr=B.cuenta;if(dr&&dr.fecha){const T=new Date(dr.fecha).getTime(),a=$('ann'),tick=()=>{const ms=T-Date.now();if(ms<=0){a.textContent=dr.listo||'El nuevo drop ya está disponible';clearInterval(tick.i);return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);a.textContent=(dr.texto||'Próximo drop en')+' '+(d?d+'d ':'')+h+'h '+m+'m'};tick();tick.i=setInterval(tick,30000)}
  updBag();route();
+}
+function sideCols(){
+ const p=CUR,cs=colsOf(p);if(cs.length<2)return '';
+ return '<div class="lb"><span>Color'+(CURC?': <b>'+esc(CURC)+'</b>':'')+'</span></div><div class="cols" id="cols">'+cs.map(c=>'<button class="col" type="button" data-col="'+esc(c)+'" aria-pressed="'+(c===CURC)+'"><span class="sw"><img src="'+esc(photoOf(p,c))+'" alt=""></span>'+esc(c)+'</button>').join('')+'</div>';
+}
+function galHTML(p){
+ const all=fs(p),f=CURC?all.filter(x=>(p.cf||{})[x]===CURC).concat(all.filter(x=>(p.cf||{})[x]!==CURC)):all;
+ return f.map((s,i)=>'<div><img src="'+esc(s)+'" alt="'+esc(p.n)+(i?' foto '+(i+1):'')+'" width="1100" height="1100"'+(i?' loading="lazy"':'')+'></div>').join('');
 }
 function sideSizes(){
  const p=CUR,sz=sizesOf(p),r=recFor(p);
@@ -368,14 +383,14 @@ function sideSizes(){
 }
 function openP(id){
  const p=BYID[id];if(!p){closeP();return}
- if(!CUR)SY=scrollY;CUR=p;const sz=sizesOf(p);CURS=sz.length===1?sz[0]:null;
+ if(!CUR)SY=scrollY;CUR=p;const sz=sizesOf(p);CURS=sz.length===1?sz[0]:null;const cs0=colsOf(p);CURC=cs0.length===1?cs0[0]:null;
  const f=fs(p),cta=p.sec==='reserva'?'Reservar por WhatsApp':'Pedir por WhatsApp';
  const rel=ALL.filter(x=>x.sec==='productos'&&x.id!==p.id&&x.c!==p.c).slice(0,4);
  $('pv').innerHTML='<div class="hd"><div><button type="button" data-close>← Volver</button></div><a class="logo" href="#" data-close>ashen co.</a><div class="r"><button type="button" data-bag>Pedido (<span class="bn">'+lines().length+'</span>)</button></div></div>'+
- '<div class="pg"><div><div class="gal" id="gal">'+f.map((s,i)=>'<div><img src="'+esc(s)+'" alt="'+esc(p.n)+(i?' foto '+(i+1):'')+'" width="1100" height="1100"'+(i?' loading="lazy"':'')+'></div>').join('')+'</div>'+(f.length>1?'<p class="cnt" id="cnt">1 / '+f.length+'</p>':'')+'</div>'+
+ '<div class="pg"><div><div class="gal" id="gal">'+galHTML(p)+'</div>'+(f.length>1?'<p class="cnt" id="cnt">1 / '+f.length+'</p>':'')+'</div>'+
  '<div class="side"><h1>'+esc(p.n)+'</h1><div class="p">'+price(p)+'</div>'+(p.d?'<p class="d">'+esc(p.d)+'</p>':'')+
  (p.u>0&&p.u<=3?'<p class="left">'+(p.u===1?'Queda 1 unidad':'Quedan '+p.u+' unidades')+'</p>':'')+
- '<div id="szw">'+sideSizes()+'</div>'+
+ '<div id="clw">'+sideCols()+'</div><div id="szw">'+sideSizes()+'</div>'+
  '<div class="buy"><button class="btn" type="button" data-buy>'+WAI+esc(cta)+'</button>'+(p.sec!=='reserva'?'<button class="btn o" type="button" data-addp>Añadir al pedido</button>':'')+'</div>'+
  '<ul class="trust"><li>Pagas cuando te llega (contraentrega)</li><li>Envío a toda Colombia</li><li>Te confirmamos disponibilidad por WhatsApp</li>'+(B2().cambios?'<li>'+esc(B2().cambios)+'</li>':'')+'</ul>'+
  (p.sec!=='reserva'&&etaTxt()?'<p class="eta">'+etaTxt()+'</p>':'')+
@@ -388,16 +403,16 @@ function openP(id){
  const g=$('gal'),c=$('cnt');if(g&&c)g.addEventListener('scroll',()=>{c.textContent=(Math.round(g.scrollLeft/(g.clientWidth||1))+1)+' / '+f.length},{passive:true});
 }
 function closeP(){$('pv').classList.remove('on');$('pv').innerHTML='';CUR=null;document.documentElement.style.overflow='';document.title='ashen co.'}
-function needSize(){const sz=CUR?sizesOf(CUR):[];if(sz.length>1&&!CURS){const r=$('rec');if(r){r.innerHTML='<span class="warn">Elige tu talla primero.</span>';$('sizes').scrollIntoView({block:'center',behavior:'smooth'})}return true}return false}
+function needSize(){if(CUR&&colsOf(CUR).length>1&&!CURC){const r=$('rec');if(r)r.innerHTML='<span class="warn">Elige el color primero.</span>';$('cols').scrollIntoView({block:'center',behavior:'smooth'});return true}const sz=CUR?sizesOf(CUR):[];if(sz.length>1&&!CURS){const r=$('rec');if(r){r.innerHTML='<span class="warn">Elige tu talla primero.</span>';$('sizes').scrollIntoView({block:'center',behavior:'smooth'})}return true}return false}
 const fitTxt=()=>FIT&&FIT.h&&FIT.w?' (mido '+FIT.h+' cm y peso '+FIT.w+' kg)':'';
-const itemTxt=(p,s)=>p.n+(s?' · talla '+s:'')+' · '+cop(p.p);
+const itemTxt=(p,s,c)=>p.n+(c?' · color '+c:'')+(s?' · talla '+s:'')+' · '+cop(p.p);
 function buyNow(){
  if(needSize())return;const p=CUR;
- const t=p.sec==='reserva'?'Hola ashen co. 👋 Quiero reservar: '+itemTxt(p,CURS)+'. ¿Cómo la aparto?':'Hola ashen co. 👋 Pedido '+code()+'\n• '+itemTxt(p,CURS)+fitTxt()+'\nPago: contraentrega\n\nMi nombre, ciudad y dirección: ';
+ const t=p.sec==='reserva'?'Hola ashen co. 👋 Quiero reservar: '+itemTxt(p,CURS,CURC)+'. ¿Cómo la aparto?':'Hola ashen co. 👋 Pedido '+code()+'\n• '+itemTxt(p,CURS,CURC)+fitTxt()+'\nPago: contraentrega\n\nMi nombre, ciudad y dirección: ';
  track('begin_checkout',{value:p.p,currency:'COP',item_name:p.n});openWA(t);
 }
-function addCur(){if(needSize())return;SEL.push({id:CUR.id,s:CURS||''});lss('ac-sel',SEL);updBag();toast('Añadido al pedido');track('add_to_cart',{item_name:CUR.n,value:CUR.p,currency:'COP'})}
-const lines=()=>SEL.map((x,i)=>({i,p:BYID[x.id],s:x.s})).filter(x=>x.p);
+function addCur(){if(needSize())return;SEL.push({id:CUR.id,s:CURS||'',c:CURC||''});lss('ac-sel',SEL);updBag();toast('Añadido al pedido');track('add_to_cart',{item_name:CUR.n,value:CUR.p,currency:'COP'})}
+const lines=()=>SEL.map((x,i)=>({i,p:BYID[x.id],s:x.s,c:x.c||''})).filter(x=>x.p);
 function updBag(){
  const L=lines(),n=L.length,tot=L.reduce((a,x)=>a+(+x.p.p||0),0);
  $('bagn').textContent=n;document.querySelectorAll('.bn').forEach(e=>e.textContent=n);
@@ -409,7 +424,7 @@ function closeD(){['bag','fit','menu'].forEach(k=>$(k).classList.remove('on'));$
 function openBag(){
  const L=lines(),tot=L.reduce((a,x)=>a+(+x.p.p||0),0),f=ls('ac-f',{});
  $('bag').innerHTML='<div class="dh"><b>Tu pedido ('+L.length+')</b><button type="button" data-x>Cerrar</button></div><div class="db">'+
- (L.length?shipTxt(L.length)+L.map(x=>'<div class="line"><div class="ph"><img src="'+esc(x.p.f||'')+'" alt=""></div><div>'+esc(x.p.n)+'<small>'+(x.s?'Talla '+esc(x.s)+' · ':'')+cop(x.p.p)+'</small></div><button type="button" data-rm="'+x.i+'">Quitar</button></div>').join('')+
+ (L.length?shipTxt(L.length)+L.map(x=>'<div class="line"><div class="ph"><img src="'+esc(photoOf(x.p,x.c)||'')+'" alt=""></div><div>'+esc(x.p.n)+'<small>'+(x.c?esc(x.c)+' · ':'')+(x.s?'Talla '+esc(x.s)+' · ':'')+cop(x.p.p)+'</small></div><button type="button" data-rm="'+x.i+'">Quitar</button></div>').join('')+
  sugTxt(L)+'<div class="tot"><span>Total prendas</span><span>'+cop(tot)+'</span></div><p class="note" style="margin:0 0 8px">El envío se confirma por WhatsApp según tu ciudad.</p>'+
  '<div class="fld"><label for="fn">Nombre</label><input id="fn" autocomplete="name" value="'+esc(f.n||'')+'"></div>'+
  '<div class="fld"><label for="fc">Ciudad</label><input id="fc" autocomplete="address-level2" value="'+esc(f.c||'')+'"></div>'+
@@ -430,7 +445,7 @@ function send(){
  const miss=['fn','fc','fd'].filter(id=>!v(id));['fn','fc','fd'].forEach(id=>$(id).parentNode.classList.toggle('bad',miss.includes(id)));
  if(miss.length){$(miss[0]).focus();toast('Completa nombre, ciudad y dirección');return}
  const g=+(B2().envioGratis||0);
- openWA('Hola ashen co. 👋 Pedido '+code()+'\n'+L.map((x,i)=>(i+1)+'. '+itemTxt(x.p,x.s)).join('\n')+'\nTotal prendas: '+cop(tot)+(g&&L.length>=g?' (envío gratis)':'')+(fitTxt()?'\nMedidas:'+fitTxt().replace(/[()]/g,''):'')+'\n\nNombre: '+f.n+'\nCiudad: '+f.c+'\nDirección: '+f.d+'\nPago: '+f.p);
+ openWA('Hola ashen co. 👋 Pedido '+code()+'\n'+L.map((x,i)=>(i+1)+'. '+itemTxt(x.p,x.s,x.c)).join('\n')+'\nTotal prendas: '+cop(tot)+(g&&L.length>=g?' (envío gratis)':'')+(fitTxt()?'\nMedidas:'+fitTxt().replace(/[()]/g,''):'')+'\n\nNombre: '+f.n+'\nCiudad: '+f.c+'\nDirección: '+f.d+'\nPago: '+f.p);
  track('begin_checkout',{value:tot,currency:'COP'});
 }
 function openFit(){
@@ -464,6 +479,7 @@ document.addEventListener('click',e=>{
  if(t.closest('[data-x]')||t===$('ov')){closeD()}
  if(t.closest('[data-x]')||t===$('ov'))return;
  if(t.closest('[data-close]')){e.preventDefault();history.replaceState(null,'',location.pathname+location.search);closeP();scrollTo(0,SY);return}
+ const cb=t.closest('[data-col]');if(cb&&CUR){CURC=cb.dataset.col;$('clw').innerHTML=sideCols();$('gal').innerHTML=galHTML(CUR);$('gal').scrollLeft=0;const c=$('cnt');if(c)c.textContent='1 / '+fs(CUR).length;const r=$('rec');if(r&&/Elige el color/.test(r.textContent))r.innerHTML=recText(CUR);return}
  const sb=t.closest('.size');if(sb){CURS=sb.firstChild.textContent;[...$('sizes').children].forEach(b=>b.setAttribute('aria-pressed',b===sb));$('rec').innerHTML=recText(CUR);return}
  if(t.closest('[data-buy]')){buyNow();return}
  if(t.closest('[data-share]')&&CUR){const u='https://ashenco-catalogo.github.io/p/'+encodeURIComponent(CUR.id)+'.html';if(navigator.share)navigator.share({title:CUR.n+' · ashen co.',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast('Enlace copiado')}track('share',{item_name:CUR.n});return}
