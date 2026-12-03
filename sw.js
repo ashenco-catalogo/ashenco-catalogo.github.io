@@ -1,5 +1,5 @@
 // Solo guarda los archivos del inventario para que abra sin internet. No toca la tienda.
-const V = 'ashen-inv-v3';
+const V = 'ashen-inv-v4';
 const FILES = ['inventario.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const base = new URL('./', self.location).pathname;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
