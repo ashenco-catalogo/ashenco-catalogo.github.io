@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ashen co. · Novamen y camisetas de pedrería</title>
+<title>ashen co.</title>
 <meta name="description" content="Pantalones Novamen y camisetas de pedrería. Pide por WhatsApp y paga cuando te llegue. Envíos contraentrega a toda Colombia.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://ashenco-catalogo.github.io/">
@@ -20,308 +20,233 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ashenco-catalogo.github.io/img/og.jpg">
 <script>window.__dp=fetch("datos.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});if(location.hash==="#editar")location.replace("editar.html#editar")</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"ashen co.","url":"https://ashenco-catalogo.github.io/","image":"https://ashenco-catalogo.github.io/img/og.jpg","telephone":"+573044453947","areaServed":"CO","paymentAccepted":"Contraentrega, pago anticipado","sameAs":["https://instagram.com/ashenco.co","https://www.tiktok.com/@ashenco.co"]}</script>
 <style>
-/* VOICE occasion: tienda de streetwear que quiere vender, sin ruido
-   IDEA una galería blanca donde la prenda es la protagonista, como un lookbook de tienda de drops
-   PICTURE las prendas recortadas sobre blanco, grandes, en fila; la ficha abre como página de galería
-   COLOUR blanco, negro tinta, gris piedra para paneles, rojo solo para el precio de promo
-   TYPE Inter Tight 800 para titulares + IBM Plex Mono para nombres y precios de prendas
-   LAYOUT móvil: titular, fila de prendas, confianza, catálogo en 2 columnas; escritorio: 4 columnas y ficha en 3 */
-:root{--bg:#fff;--ink:#0b0b0c;--mu:#6d6d70;--ln:#e7e7e4;--pn:#f4f4f2;--sale:#c4122f;--ok:#1f7a3a;--r:14px;--g:max(16px,4vw);color-scheme:light}
+:root{--bg:#fff;--ink:#111;--mu:#767676;--ln:#e5e5e5;--ph:#f4f4f4;--sale:#c8102e;--g:12px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em}
-.wrap{max-width:1320px;margin:0 auto;padding-left:var(--g);padding-right:var(--g)}
-.ann{background:var(--ink);color:#fff;font-size:12px;overflow:hidden;white-space:nowrap}
-.ann .tr{display:inline-flex;gap:48px;padding:8px 0;animation:mq 28s linear infinite}
-.ann span{display:inline-flex;align-items:center;gap:10px}
-.ann span:before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;opacity:.6}
-@keyframes mq{to{transform:translateX(-50%)}}
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ln)}
-.hd{display:flex;align-items:center;gap:20px;height:60px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.03em}
-.logo img{height:26px;width:auto}
-.nav{display:flex;gap:22px;margin-left:12px;font-size:14px}
-.nav a{text-decoration:none;color:var(--mu)}
-.nav a:hover{color:var(--ink)}
-.hd .sp{flex:1}
-.bagb{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);background:none;border-radius:999px;height:40px;padding:0 14px;font-size:13px;font-weight:600}
-.bagb b{background:var(--ink);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;padding:0 5px}
-.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(20px,3vw,36px)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:end}
-.hero h1{font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.045em;font-weight:800;margin:0}
-.hero h1 span{color:var(--mu)}
-.hero p{font-size:clamp(16px,1.5vw,19px);color:#3c3c40;max-width:34ch;margin:16px 0 0}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;white-space:nowrap}
-.btn.o{background:#fff;color:var(--ink)}
-.btn svg{width:19px;height:19px}
-.btn:active{transform:scale(.98)}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 4px;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.strip a{scroll-snap-align:start;text-decoration:none;display:block}
-.strip .ph{aspect-ratio:4/5;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--ln)}
-.strip img{width:100%;height:100%;object-fit:cover}
-.strip .cap{display:grid;gap:2px;margin-top:8px;font-size:11.5px;text-transform:uppercase;line-height:1.35}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin-top:clamp(24px,4vw,48px)}
-.trust div{padding:18px 14px;display:flex;gap:12px;align-items:flex-start;border-left:1px solid var(--ln)}
-.trust div:first-child{border-left:0;padding-left:0}
-.trust svg{width:24px;height:24px;flex:none;margin-top:2px}
-.trust b{display:block;font-size:15px;line-height:1.25}
-.trust small{display:block;color:var(--mu);font-size:13.5px;line-height:1.35;margin-top:3px}
-section{scroll-margin-top:70px}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:clamp(44px,7vw,88px) 0 18px}
-.sh h2{font-size:clamp(30px,4.4vw,56px);line-height:1;letter-spacing:-.04em;font-weight:800;margin:0}
-.sh p{margin:8px 0 0;color:var(--mu);max-width:44ch}
-.sh .n{font-size:12px;color:var(--mu);white-space:nowrap}
-.chips{position:sticky;top:60px;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none;margin-bottom:14px}
-.chips::-webkit-scrollbar{display:none}
-.chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:#fff;font-size:14px;font-weight:600;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip small{font-weight:500;opacity:.6;margin-left:4px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
-.card{position:relative;text-decoration:none;display:block}
-.card .ph{position:relative;aspect-ratio:1/1;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--ln)}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+.u{text-decoration:underline;text-underline-offset:3px}
+.ann{margin:0;text-align:center;font-size:12px;padding:7px var(--g);background:var(--ink);color:#fff}
+header{position:sticky;top:0;z-index:40;background:#fff}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;padding:0 var(--g)}
+.hd nav{display:flex;gap:18px}
+.hd nav a:hover,.hd .r button:hover{text-decoration:underline;text-underline-offset:3px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.04em;display:flex;align-items:center;gap:6px}
+.logo img{height:22px;width:auto}
+.hd .r{display:flex;justify-content:flex-end;gap:18px}
+.mbtn{display:none}
+.hero{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ph)}
+.hero a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--ph)}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .tx{position:absolute;left:0;right:0;bottom:7%;text-align:center;pointer-events:none;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.25)}
+.hero .tx h1{font-weight:300;font-size:clamp(44px,8vw,124px);letter-spacing:-.05em;line-height:1;margin:0}
+.hero .tx span{display:inline-block;margin-top:12px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:34px var(--g) 14px}
+.bar h2{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0}
+.flt{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;color:var(--mu)}
+.flt button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 4px}
+.card{display:block;position:relative;padding-bottom:22px}
+.card .ph{position:relative;aspect-ratio:1/1;background:var(--ph);overflow:hidden}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .3s}
 .card .ph img.b{opacity:0}
-.card:hover .ph img.b{opacity:1}
-.card:hover .ph img.a.has2{opacity:0}
-.badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--ink);color:#fff;font-size:10.5px;text-transform:uppercase;padding:4px 8px;border-radius:999px}
-.badge.s{background:var(--sale)}
-.badge.l{background:#fff;color:var(--ink);border:1px solid var(--ln)}
-.add{position:absolute;right:10px;bottom:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:#fff;display:grid;place-items:center;font-size:22px;line-height:1}
-.card .nm{margin:12px 0 2px;font-size:12.5px;text-transform:uppercase;line-height:1.35}
-.card .pr{font-size:13px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.pr s{color:var(--mu)}
-.pr .off{color:var(--sale);font-weight:500}
-.pr .now.s{color:var(--sale)}
-.card .sz{margin-top:6px;font-size:11.5px;color:var(--mu)}
-.empty{padding:40px 0;color:var(--mu)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.step{background:var(--pn);border-radius:var(--r);padding:22px}
-.step i{font-style:normal;font-size:12px;color:var(--mu)}
-.step b{display:block;font-size:20px;letter-spacing:-.02em;margin:26px 0 6px}
-.step p{margin:0;color:#3c3c40;font-size:15px}
-.man{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center;background:var(--ink);color:#fff;border-radius:22px;padding:clamp(26px,5vw,64px);margin-top:clamp(44px,7vw,88px)}
-.man q{font-size:clamp(26px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:700;quotes:none}
-.man .who{display:flex;gap:12px;align-items:center;color:#bdbdc2;font-size:14px}
-.man .who img{height:34px;width:auto}
-.faq details{border-bottom:1px solid var(--ln)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17px;cursor:pointer}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";font-weight:400;font-size:22px;line-height:1}
-.faq details[open] summary:after{content:"–"}
-.faq details p{margin:0 0 18px;color:#3c3c40;max-width:62ch}
-.cta{margin-top:clamp(44px,7vw,88px);background:var(--pn);border-radius:22px;padding:clamp(26px,5vw,64px);display:grid;gap:18px}
-.cta h2{font-size:clamp(30px,4.4vw,56px);line-height:1;letter-spacing:-.04em;margin:0;font-weight:800;max-width:16ch}
-.cta p{margin:0;color:#3c3c40;max-width:48ch}
-footer{margin-top:clamp(44px,7vw,88px);border-top:1px solid var(--ln);padding:34px 0 120px;font-size:14px}
-.ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.ft h3{font-size:12px;font-weight:500;color:var(--mu);margin:0 0 10px;text-transform:uppercase}
-.ft a{display:block;text-decoration:none;padding:3px 0}
-.ft a:hover{text-decoration:underline}
-.giant{font-size:clamp(64px,17vw,250px);font-weight:800;letter-spacing:-.06em;line-height:.85;margin:44px 0 18px}
-.legal{color:var(--mu);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
-.wafab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);text-decoration:none}
-.wafab svg{width:30px;height:30px}
-.bagbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;height:60px;padding:0 8px 0 22px;max-width:560px;margin:0 auto;text-align:left}
+@media (hover:hover){.card:hover .ph img.b{opacity:1}.card:hover .ph img.a.two{opacity:0}}
+.tag{position:absolute;left:8px;top:8px;font-size:11px;z-index:1}
+.tag.s{color:var(--sale)}
+.plus{position:absolute;right:6px;bottom:6px;z-index:1;width:30px;height:30px;display:grid;place-items:center;font-size:20px;font-weight:300}
+.meta{display:flex;justify-content:space-between;gap:10px;padding:7px 6px 0;font-size:13px}
+.meta .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta .p{white-space:nowrap;text-align:right}
+.p s{color:var(--mu);margin-left:6px}
+.p .s{color:var(--sale)}
+.sz{padding:2px 6px 0;font-size:12px;color:var(--mu)}
+.empty{padding:30px var(--g);color:var(--mu)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin-top:44px}
+.info div{padding:18px var(--g);border-left:1px solid var(--ln)}
+.info div:first-child{border-left:0}
+.info b{display:block;font-weight:500}
+.info span{color:var(--mu)}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:56px var(--g) 0}
+.two-col h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0 0 14px}
+.two-col p{margin:0;max-width:52ch;font-size:15px}
+.acc details{border-top:1px solid var(--ln)}
+.acc details:last-child{border-bottom:1px solid var(--ln)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:13px 0;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";font-weight:300;font-size:18px;line-height:1}
+.acc details[open] summary:after{content:"−"}
+.acc .in{padding:0 0 14px;color:#444;max-width:60ch}
+footer{margin-top:72px;border-top:1px solid var(--ln);padding:22px var(--g) 90px;display:grid;grid-template-columns:1fr auto;gap:18px;font-size:13px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer .c{color:var(--mu)}
+.wa{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;height:40px;padding:0 14px;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:13px}
+.wa svg{width:16px;height:16px}
+.bagbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;padding:14px var(--g) calc(14px + env(safe-area-inset-bottom,0px));font-size:14px;width:100%;text-align:left}
 .bagbar.on{display:flex}
-.bagbar .t{font-size:14px;line-height:1.2}
-.bagbar .t small{display:block;opacity:.7;font-size:12px}
-.bagbar .go{background:#fff;color:var(--ink);border-radius:999px;height:44px;padding:0 18px;display:flex;align-items:center;font-weight:700;font-size:14px;white-space:nowrap}
-.own{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:#fff;border:1px solid var(--ink);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;text-decoration:none}
-.ov{position:fixed;inset:0;z-index:80;background:rgba(10,10,12,.45);display:none}
+.own{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#fff;border:1px solid var(--ink);height:40px;padding:0 12px;display:flex;align-items:center;font-size:13px}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.35);display:none}
 .ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(440px,100%);background:#fff;transform:translateX(102%);transition:transform .28s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer.left{left:0;right:auto;transform:translateX(-102%)}
+.drawer.left.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 var(--g);border-bottom:1px solid var(--ln);flex:none}
+.db{flex:1;overflow-y:auto;padding:0 var(--g) 20px}
+.df{flex:none;border-top:1px solid var(--ln);padding:12px var(--g) calc(12px + env(safe-area-inset-bottom,0px))}
+.mnav a{display:block;font-size:22px;letter-spacing:-.02em;padding:10px 0}
 .pv{position:fixed;inset:0;z-index:90;background:#fff;overflow-y:auto;display:none;overscroll-behavior:contain}
 .pv.on{display:block}
-.pvh{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:1px solid var(--ln)}
-.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#fff;font-size:18px}
-.pvg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px;padding-bottom:130px}
-.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);border:1px solid var(--ln);scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal img{scroll-snap-align:start;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.dots i{width:6px;height:6px;border-radius:50%;background:var(--ln)}
-.dots i.on{background:var(--ink)}
-.thumbs{display:none}
-.pb .badge{position:static;display:inline-block;margin-bottom:12px}
-.pvi h1{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;font-size:clamp(18px,2vw,22px);text-transform:uppercase;line-height:1.3;margin:0;letter-spacing:.01em}
-.pvi .pr{font-size:17px;margin-top:8px}
-.pvi .lead{color:#3c3c40;margin:14px 0 0}
-.lbl{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;font-size:13px}
-.lbl a{color:var(--mu)}
-.sizes{display:flex;flex-wrap:wrap;gap:8px}
-.size{min-width:56px;height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:#fff;font-size:14px;font-weight:600}
-.size[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.warn{color:var(--sale);font-size:13.5px;margin-top:8px;min-height:1em}
-.buy{display:grid;gap:10px;margin-top:20px}
-.buy .btn{width:100%}
-.pts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:14px;color:#3c3c40}
-.pts li{display:flex;gap:10px}
-.pts svg{width:18px;height:18px;flex:none;margin-top:2px}
-.acc{margin-top:22px;border-top:1px solid var(--ln)}
-.acc details{border-bottom:1px solid var(--ln)}
-.acc summary{list-style:none;display:flex;justify-content:space-between;padding:15px 0;font-size:13px;text-transform:uppercase;cursor:pointer}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary:after{content:"+"}
-.acc details[open] summary:after{content:"–"}
-.acc .in{padding:0 0 16px;font-size:14.5px;color:#3c3c40}
-.tbl{overflow-x:auto}
-.tbl table{border-collapse:collapse;width:100%;font-size:13px}
-.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
-.tbl th{font-weight:500;color:var(--mu)}
-.mob{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--ln);padding:10px var(--g) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
-.mob .btn{flex:1;height:50px;padding:0 14px}
-.mob .btn.o{flex:0 0 auto}
-.rel h2{font-size:22px;letter-spacing:-.02em;margin:40px 0 14px}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:95;background:#fff;border-radius:22px 22px 0 0;max-height:92svh;overflow-y:auto;transform:translateY(105%);transition:transform .3s;padding:0 var(--g) calc(20px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto}
-.sheet.on{transform:none}
-.sheet .pvh{border-bottom:0}
-.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
-.line img{width:64px;height:64px;object-fit:contain;border:1px solid var(--ln);border-radius:10px;background:#fff}
-.line .nm{font-size:12.5px;text-transform:uppercase}
-.line small{color:var(--mu);font-size:13px}
-.line button{border:0;background:none;color:var(--mu);font-size:13px;text-decoration:underline}
-.tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding:14px 0}
-.fld{display:grid;gap:6px;margin-top:12px}
-.fld label{font-size:13px;color:var(--mu)}
-.fld input,.fld select{height:48px;border:1px solid #cfcfcb;border-radius:10px;padding:0 12px;font:16px "Inter Tight",system-ui,sans-serif;background:#fff;color:var(--ink);width:100%}
-.note{font-size:13px;color:var(--mu);margin:10px 0 0}
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;transition:.25s;pointer-events:none;white-space:nowrap}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.load{padding:60px 0;color:var(--mu)}
-@media (min-width:760px){
-.hgrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:48px}
-.strip .ph{aspect-ratio:1/1}
-.strip{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
-.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
-.ft{grid-template-columns:2fr 1fr 1fr 1fr}
-.man{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.cta{grid-template-columns:minmax(0,1.4fr) auto;align-items:end}
-}
-@media (min-width:1100px){
-.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.pvg{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.9fr);align-items:start;gap:40px;padding-bottom:60px}
-.pvg .gw{grid-column:2;grid-row:1}
-.pvg .pvi{grid-column:1;grid-row:1;position:sticky;top:80px}
-.pvg .pvb{grid-column:3;grid-row:1;position:sticky;top:80px}
-.thumbs{display:flex;gap:8px;margin-top:10px}
-.thumbs img{width:64px;height:64px;object-fit:contain;border:1px solid var(--ln);border-radius:8px;background:#fff;cursor:pointer}
+.pv .hd{position:sticky;top:0;background:#fff;z-index:3}
+.pg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:0}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 4px}
+.gal div{aspect-ratio:1/1;background:var(--ph)}
+.gal img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.gal div:only-child{grid-column:1/-1;aspect-ratio:1/1}
+.cnt{display:none}
+.side{position:sticky;top:52px;align-self:start;padding:20px 28px 40px}
+.side h1{font-weight:500;font-size:16px;margin:0}
+.side .p{margin-top:4px;font-size:16px}
+.side .d{color:#444;margin:14px 0 0;max-width:48ch}
+.lb{display:flex;justify-content:space-between;margin:22px 0 8px}
+.lb button{color:var(--mu)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
+.size{height:44px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);position:relative}
+.size[aria-pressed=true]{background:var(--ink);color:#fff}
+.size .rc{position:absolute;right:4px;top:3px;font-size:9px;color:var(--sale)}
+.size[aria-pressed=true] .rc{color:#fff}
+.rec{font-size:13px;margin-top:8px;min-height:1.2em;color:var(--mu)}
+.rec b{color:var(--ink);font-weight:500}
+.warn{color:var(--sale)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;width:100%;background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:14px}
+.btn.o{background:#fff;color:var(--ink)}
+.btn svg{width:16px;height:16px}
+.buy{display:grid;gap:8px;margin-top:16px}
+.side .acc{margin-top:26px}
+.rel{padding:48px 0 20px}
+.rel h2{font-weight:500;font-size:18px;margin:0 0 14px;padding:0 var(--g)}
+.rel .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .mob{display:none}
-.rel{grid-column:1/-1}
+.fit label{display:block;font-size:13px;color:var(--mu);margin:16px 0 6px}
+.fit input{width:100%;height:46px;border:1px solid #cfcfcf;padding:0 12px;font-size:16px;background:#fff;border-radius:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #cfcfcf}
+.seg button{height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.res{margin-top:22px;padding:16px;background:var(--ph);min-height:76px}
+.res b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em}
+.res small{color:#555;font-size:13px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.line .ph{aspect-ratio:1/1;background:var(--ph)}
+.line img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.line small{display:block;color:var(--mu)}
+.line button{color:var(--mu);text-decoration:underline;font-size:12px;align-self:start}
+.tot{display:flex;justify-content:space-between;padding:14px 0;font-weight:500}
+.fld{margin-top:10px}
+.fld label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+.fld input,.fld select{width:100%;height:44px;border:1px solid #cfcfcf;padding:0 10px;font-size:16px;background:#fff;border-radius:0}
+.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-8px);opacity:0;z-index:99;background:var(--ink);color:#fff;padding:10px 16px;font-size:13px;transition:.2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:820px){
+.grid,.rel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hd nav.l{display:none}.mbtn{display:block}
+.hero{grid-template-columns:minmax(0,1fr)}
+.hero a:not(:first-child){display:none}
+.info{grid-template-columns:minmax(0,1fr)}
+.info div{border-left:0;border-top:1px solid var(--ln)}
+.info div:first-child{border-top:0}
+.two-col{grid-template-columns:minmax(0,1fr);gap:36px}
+footer{grid-template-columns:minmax(0,1fr)}
+.pg{grid-template-columns:minmax(0,1fr)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;padding:0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal div{flex:0 0 100%;scroll-snap-align:start}
+.gal div:only-child{aspect-ratio:1/1}
+.cnt{display:block;text-align:center;font-size:12px;color:var(--mu);padding:8px 0 0}
+.side{position:static;padding:16px var(--g) 30px}
+.side .buy{display:none}
+.mob{display:grid;grid-template-columns:1fr auto;gap:6px;position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--ln);padding:8px var(--g) calc(8px + env(safe-area-inset-bottom,0px))}
+.mob .btn.o{width:auto;padding:0 16px}
+.bar{padding-top:28px;flex-direction:column;align-items:flex-start;gap:8px}
+.flt{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+.flt button{white-space:nowrap}
+.hd .r .fitb{display:none}
+.meta{flex-direction:column;gap:1px}
+.meta .p{text-align:left}
+.meta .n{white-space:normal}
 }
-@media (max-width:759px){
-.nav{display:none}
-.trust{grid-template-columns:minmax(0,1fr)}
-.trust div{border-left:0;border-top:1px solid var(--ln);padding:14px 0}
-.trust div:first-child{border-top:0}
-.steps{grid-template-columns:minmax(0,1fr)}
-.step b{margin-top:14px}
-.pvb .buy{display:none}
-.bagb span{display:none}
-}
-@media (prefers-reduced-motion:reduce){.ann .tr{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="ann" aria-label="Avisos"><div class="tr" id="ann"></div></div>
+<p class="ann" id="ann">Envío contraentrega a toda Colombia · Pagas cuando te llega</p>
 <header>
- <div class="wrap hd">
-  <a class="logo" href="#top" aria-label="ashen co. inicio"><img src="img/logo-dark.png" alt="" width="300" height="224">ashen co.</a>
-  <nav class="nav" aria-label="Secciones"><a href="#catalogo" data-f="Inferiores">Pantalones</a><a href="#catalogo" data-f="Superiores">Camisetas</a><a href="#promo">Promoción</a><a href="#faq">Preguntas</a></nav>
-  <span class="sp"></span>
-  <button class="bagb" id="bagb" type="button" aria-label="Ver mi pedido"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Mi pedido</span><b id="bagn">0</b></button>
+ <div class="hd">
+  <div><button class="mbtn" type="button" data-menu>Menú</button><nav class="l" aria-label="Secciones"><a href="#catalogo" data-f="Inferiores">Pantalones</a><a href="#catalogo" data-f="Superiores">Camisetas</a><a href="#promo">Promoción</a></nav></div>
+  <a class="logo" href="#top" aria-label="ashen co. inicio">ashen co.</a>
+  <div class="r"><button class="fitb" type="button" data-fit>Mi talla</button><button type="button" data-bag>Pedido (<span id="bagn">0</span>)</button></div>
  </div>
 </header>
 
 <main id="top">
-<section class="wrap hero">
- <div class="hgrid">
-  <div>
-   <h1>Novamen y pedrería.<br><span>Pagas cuando te llega.</span></h1>
-   <p>Pantalones Novamen y camisetas de pedrería con envío contraentrega a toda Colombia. Eliges, nos escribes y lo recibes en tu casa.</p>
-   <div class="ctas"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn o" data-wa="Hola ashen co. 👋 Quiero ver qué tienen disponible." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/></svg>Escribir por WhatsApp</a></div>
+ <section class="hero" id="hero" aria-label="Destacados"></section>
+
+ <section id="catalogo">
+  <div class="bar"><h2>Nuevo drop</h2><div class="flt" id="flt" role="toolbar" aria-label="Filtrar"></div></div>
+  <div class="grid" id="grid"><p class="empty">Cargando…</p></div>
+ </section>
+
+ <section id="promo" hidden>
+  <div class="bar"><h2>Última talla</h2><div class="flt"><span>Una sola talla de cada una, a precio rebajado</span></div></div>
+  <div class="grid" id="pgrid"></div>
+ </section>
+
+ <section id="reserva" hidden>
+  <div class="bar"><h2>Próximamente</h2></div>
+  <div class="grid" id="rgrid"></div>
+ </section>
+
+ <section class="info" aria-label="Cómo compras">
+  <div><b>Pagas al recibir</b><span>Contraentrega, sin pagar nada antes.</span></div>
+  <div><b>Envíos a toda Colombia</b><span>Costo y tiempo según tu ciudad.</span></div>
+  <div><b>Pedidos por WhatsApp</b><span id="wanum">304 445 3947</span></div>
+ </section>
+
+ <section class="two-col" id="faq">
+  <div><h3>ashen co.</h3><p id="manp"></p><p style="margin-top:16px"><button class="u" type="button" data-fit>¿No sabes tu talla? Calcúlala con tu estatura y peso</button></p></div>
+  <div class="acc">
+   <details><summary>¿Cómo funciona el contraentrega?</summary><div class="in">Haces el pedido por WhatsApp, te enviamos la prenda y pagas en efectivo cuando la recibes. No pagas nada antes.</div></details>
+   <details><summary>¿Hacen envíos a mi ciudad?</summary><div class="in">Enviamos a toda Colombia. Escríbenos tu ciudad y te confirmamos costo y tiempo de entrega antes de despachar.</div></details>
+   <details><summary>¿Cómo sé mi talla?</summary><div class="in">Toca "Mi talla", pon tu estatura y tu peso y te recomendamos una. Si dudas, mándanos esos datos por WhatsApp y te ayudamos.</div></details>
+   <details><summary>¿Puedo pagar por adelantado?</summary><div class="in">Sí. Elige "Pago anticipado" al enviar tu pedido y te mandamos los datos para pagar.</div></details>
+   <details><summary>¿Lo que veo está disponible?</summary><div class="in">Sí. Son unidades limitadas, así que te confirmamos por WhatsApp antes de enviar.</div></details>
   </div>
-  <div class="strip" id="strip" aria-label="Destacados"></div>
- </div>
- <div class="trust">
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>Pagas al recibir</b><small>Contraentrega: no pagas nada hasta tener la prenda.</small></span></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Envíos a toda Colombia</b><small>Te confirmamos costo y tiempo según tu ciudad.</small></span></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/></svg><span><b>Atención por WhatsApp</b><small>Te ayudamos con la talla antes de pedir.</small></span></div>
- </div>
-</section>
-
-<section class="wrap" id="catalogo">
- <div class="sh"><div><h2>Nuevo drop</h2><p>Unidades limitadas. Toca una prenda para ver fotos y tallas.</p></div><span class="n mono" id="cnt"></span></div>
- <div class="chips" id="chips" role="toolbar" aria-label="Filtrar"></div>
- <div class="grid" id="grid"><p class="load">Cargando prendas…</p></div>
-</section>
-
-<section class="wrap" id="promo" hidden>
- <div class="sh"><div><h2>Última talla</h2><p>Queda una sola talla de cada una, a precio de promoción.</p></div></div>
- <div class="grid" id="pgrid"></div>
-</section>
-
-<section class="wrap" id="reserva" hidden>
- <div class="sh"><div><h2>Próximamente</h2><p>Aparta la tuya antes de que llegue.</p></div></div>
- <div class="grid" id="rgrid"></div>
-</section>
-
-<section class="wrap" id="como">
- <div class="sh"><div><h2>Cómo pedir</h2></div></div>
- <div class="steps">
-  <div class="step"><i class="mono">1</i><b>Elige tu prenda y talla</b><p>Agrégala a tu pedido. Puedes llevar varias.</p></div>
-  <div class="step"><i class="mono">2</i><b>Envíanos el pedido</b><p>Se abre WhatsApp con todo escrito. Solo lo mandas.</p></div>
-  <div class="step"><i class="mono">3</i><b>Paga cuando te llegue</b><p>Contraentrega a toda Colombia. Si prefieres, también puedes pagar antes.</p></div>
- </div>
-</section>
-
-<section class="wrap">
- <div class="man"><q id="manp"></q><div class="who"><img src="img/logo.png" alt="" width="300" height="224">ashen co. · Colombia</div></div>
-</section>
-
-<section class="wrap faq" id="faq">
- <div class="sh"><div><h2>Preguntas</h2></div></div>
- <details><summary>¿Cómo funciona el pago contraentrega?</summary><p>Haces el pedido por WhatsApp, te enviamos la prenda y pagas en efectivo cuando la recibes. No tienes que pagar nada antes.</p></details>
- <details><summary>¿Hacen envíos a mi ciudad?</summary><p>Enviamos a toda Colombia. Escríbenos tu ciudad y te confirmamos el costo y el tiempo de entrega antes de despachar.</p></details>
- <details><summary>¿Cómo sé cuál es mi talla?</summary><p>Los pantalones que tienen tabla de medidas la muestran en la ficha de la prenda. Si tienes dudas, mándanos por WhatsApp tu talla de siempre o una medida de cintura y te decimos cuál te sirve.</p></details>
- <details><summary>¿Puedo pagar por adelantado?</summary><p>Sí. Elige "Pago anticipado" al hacer tu pedido y te enviamos los datos para pagar.</p></details>
- <details><summary>¿Las prendas están disponibles?</summary><p>Lo que ves en el catálogo está disponible. Son unidades limitadas, así que te confirmamos por WhatsApp antes de enviar.</p></details>
-</section>
-
-<section class="wrap">
- <div class="cta"><div><h2>¿No ves lo que buscas?</h2><p>Mándanos la foto o el nombre de la prenda y te decimos si te la podemos conseguir.</p></div><a class="btn" data-wa="Hola ashen co. 👋 Estoy buscando esta prenda: (te envío la foto)" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/></svg>Mandar foto por WhatsApp</a></div>
-</section>
+ </section>
 </main>
 
 <footer>
- <div class="wrap">
-  <div class="ft">
-   <div><h3>ashen co.</h3><p style="margin:0;color:var(--mu);max-width:36ch">Streetwear con envío contraentrega a toda Colombia.</p></div>
-   <div><h3>Tienda</h3><a href="#catalogo">Catálogo</a><a href="#promo">Promoción</a><a href="#como">Cómo pedir</a><a href="#faq">Preguntas</a></div>
-   <div><h3>Redes</h3><span id="soc"></span></div>
-   <div><h3>Contacto</h3><a data-wa="Hola ashen co. 👋" href="#" id="watxt">WhatsApp</a></div>
-  </div>
-  <div class="giant" aria-hidden="true">ashen co.</div>
-  <div class="legal"><span>© ashen co.</span><a href="privacidad.html">Política de privacidad</a></div>
- </div>
+ <nav id="fnav"><a href="#catalogo">Catálogo</a><a href="#promo">Promoción</a><a href="#faq">Preguntas</a><a href="privacidad.html">Privacidad</a></nav>
+ <span class="c">© ashen co. · Colombia</span>
 </footer>
 
-<a class="wafab" id="wafab" data-wa="Hola ashen co. 👋 Tengo una pregunta." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z"/></svg></a>
-<button class="bagbar" id="bagbar" type="button"><span class="t" id="bagt"></span><span class="go">Ver pedido →</span></button>
-<a class="own" id="own" href="editar.html#editar" hidden>✎ Editar tienda</a>
+<a class="wa" id="wa" data-wa="Hola ashen co. 👋 Tengo una pregunta." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/></svg>WhatsApp</a>
+<button class="bagbar" id="bagbar" type="button" data-bag><span id="bagt"></span><span>Ver pedido →</span></button>
+<a class="own" id="own" href="editar.html#editar" hidden>Editar tienda</a>
 
 <div class="ov" id="ov"></div>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Prenda"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Mi pedido"></div>
+<aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-label="Tu pedido"></aside>
+<aside class="drawer" id="fit" role="dialog" aria-modal="true" aria-label="Encuentra tu talla"></aside>
+<aside class="drawer left" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+ <div class="dh"><b>Menú</b><button type="button" data-x>Cerrar</button></div>
+ <div class="db mnav"><a href="#catalogo" data-f="all" data-x>Todo</a><a href="#catalogo" data-f="Inferiores" data-x>Pantalones</a><a href="#catalogo" data-f="Superiores" data-x>Camisetas</a><a href="#promo" data-x>Promoción</a><a href="#faq" data-x>Preguntas</a><a href="#" data-fit>Mi talla</a></div>
+</aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -330,138 +255,182 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cop=n=>'$'+Number(n||0).toLocaleString('es-CO');
 const CATN={Inferiores:'Pantalones',Superiores:'Camisetas'};
-const WAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/></svg>';
-const OKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-let D=null,ALL=[],BYID={},WA='573044453947',F='all',SEL=[],CUR=null,CURS=null;
-try{SEL=JSON.parse(localStorage.getItem('ac-sel')||'[]')}catch(e){SEL=[]}
+const WAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/></svg>';
+let SY=0,D=null,ALL=[],BYID={},WA='573044453947',F='all',SEL=[],CUR=null,CURS=null,FIT=null;
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+SEL=ls('ac-sel',[]);FIT=ls('ac-fit',null);
 const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1900)}
+const openWA=t=>window.open(waUrl(t),'_blank','noopener');
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 function track(ev,p){try{if(window.gtag)gtag('event',ev,p||{})}catch(e){}}
-function sizesOf(p){return (p.o&&p.o.length?p.o:(p.tallas||[])).map(String)}
-function badge(p){
- if(p.sec==='ultima')return p.antes>p.p?'<span class="badge s mono">-'+Math.round((1-p.p/p.antes)*100)+'%</span>':'<span class="badge s mono">Última talla</span>';
- if(p.sec==='reserva')return '<span class="badge l mono">'+esc(p.fecha||'Reserva')+'</span>';
- return p.tag?'<span class="badge mono">'+esc(p.tag)+'</span>':'';
+const sizesOf=p=>(p.o&&p.o.length&&!(p.tallas&&p.tallas.length&&/manga|blanco|negro/i.test(p.o.join(' ')))?p.o:(p.tallas||p.o||[])).map(String);
+const fs=p=>(p.fs&&p.fs.length?p.fs:[p.f]).filter(Boolean);
+const LET=['XS','S','M','L','XL','XXL'];
+/* Talla: estimación por estatura, peso y cómo le gusta que quede */
+function recFor(p){
+ if(!FIT||!FIT.h||!FIT.w)return null;
+ const sz=sizesOf(p),num=s=>parseInt(String(s),10),isNum=sz.length&&sz.every(s=>!isNaN(num(s)));
+ const loose=FIT.f==='holgado';
+ if(isNum){
+  const w=FIT.w;let n=w<=54?28:w<=62?30:w<=71?32:w<=80?34:w<=90?36:38;if(loose)n+=2;
+  const hit=sz.find(s=>num(s)===n);
+  return {want:String(n),hit:hit||null,sizes:sz,kind:'num'};
+ }
+ const score=FIT.w+(FIT.h-172)*.45;let i=score<=58?1:score<=70?2:score<=82?3:score<=94?4:5;if(loose)i=Math.min(5,i+1);
+ const want=LET[i],hit=sz.find(s=>s.toUpperCase()===want)||null;
+ return {want,hit,sizes:sz,kind:'let',i};
 }
-function price(p){return p.antes>p.p?'<span class="now s">'+cop(p.p)+'</span><s>'+cop(p.antes)+'</s>':'<span class="now">'+(p.p?cop(p.p):'Consultar')+'</span>'}
+function recText(p){
+ const r=recFor(p);if(!r)return '';
+ if(r.hit)return 'Te recomendamos <b>'+esc(r.hit)+'</b> según tu estatura y peso.';
+ if(r.sizes.length===1&&r.kind==='let'){const j=LET.indexOf(r.sizes[0].toUpperCase());const d=j-r.i;return 'Esta es talla <b>'+esc(r.sizes[0])+'</b>: '+(d>0?'te quedaría más holgada de lo normal.':d<0?'te quedaría más ajustada de lo normal.':'')+''}
+ return 'Tu talla sería <b>'+esc(r.want)+'</b>. Esta prenda viene en '+esc(r.sizes.join(', '))+': escríbenos y te decimos cuál te queda.';
+}
+function tag(p){
+ if(p.sec==='ultima')return '<span class="tag s">'+(p.antes>p.p?'−'+Math.round((1-p.p/p.antes)*100)+'%':'Última talla')+'</span>';
+ if(p.sec==='reserva')return '<span class="tag">'+esc(p.fecha||'Próximamente')+'</span>';
+ return p.tag?'<span class="tag">'+esc(p.tag.charAt(0)+p.tag.slice(1).toLowerCase())+'</span>':'';
+}
+const price=p=>p.antes>p.p?'<span class="s">'+cop(p.p)+'</span><s>'+cop(p.antes)+'</s>':(p.p?cop(p.p):'Consultar');
 function card(p){
- const fs=(p.fs&&p.fs.length?p.fs:[p.f]).filter(Boolean),a=fs[0]||'',b=fs[1];
- const sz=sizesOf(p);
- return '<a class="card" href="#p/'+encodeURIComponent(p.id)+'" data-id="'+esc(p.id)+'"><div class="ph">'+badge(p)+
- (a?'<img class="a'+(b?' has2':'')+'" src="'+esc(a)+'" alt="'+esc(p.n)+'" loading="lazy" decoding="async" width="1100" height="1100">':'')+
+ const f=fs(p),a=f[0],b=f[1];
+ return '<a class="card" href="#p/'+encodeURIComponent(p.id)+'"><div class="ph">'+tag(p)+
+ (a?'<img class="a'+(b?' two':'')+'" src="'+esc(a)+'" alt="'+esc(p.n)+'" loading="lazy" decoding="async" width="1100" height="1100">':'')+
  (b?'<img class="b" src="'+esc(b)+'" alt="" loading="lazy" decoding="async" width="1100" height="1100">':'')+
- '<span class="add" aria-hidden="true">+</span></div><p class="nm mono">'+esc(p.n)+'</p><p class="pr mono" style="margin:0">'+price(p)+'</p>'+
- (sz.length?'<p class="sz mono" style="margin:6px 0 0">'+esc(sz.join(' · '))+'</p>':'')+'</a>';
+ '<span class="plus" aria-hidden="true">+</span></div><div class="meta"><span class="n">'+esc(p.n)+'</span><span class="p">'+price(p)+'</span></div></a>';
 }
 function renderGrid(){
  const list=ALL.filter(p=>p.sec==='productos'&&(F==='all'||p.c===F));
- $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No hay prendas en esta categoría ahora. Escríbenos y te contamos qué llega.</p>';
- $('cnt').textContent=list.length+' prendas';
- [...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===F));
+ $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No hay prendas aquí ahora.</p>';
+ [...$('flt').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===F));
 }
-function setF(f){F=f;renderGrid()}
+function setF(f){F=f||'all';renderGrid()}
 function render(){
  const B=D.brand||{};WA=B.whatsapp||WA;
- const msgs=(B.mq2&&B.mq2.length?B.mq2:['Contraentrega','Envíos a toda Colombia','Unidades limitadas']);
- const one=msgs.map(m=>'<span>'+esc(m)+'</span>').join('');$('ann').innerHTML=one+one+one+one;
- ALL=[];
+ ALL=[];BYID={};
  [['productos','productos'],['ultima','ultima'],['reserva','reserva'],['pronto','reserva']].forEach(([k,s])=>(D[k]||[]).forEach(p=>{if(!p||!p.n)return;const q=Object.assign({},p,{sec:s});if(!q.c)q.c=q.tipo==='sup'?'Superiores':'Inferiores';ALL.push(q);BYID[q.id]=q}));
- const prods=ALL.filter(p=>p.sec==='productos');
- const cats=(B.categorias||[]).filter(c=>prods.some(p=>p.c===c));
- $('chips').innerHTML='<button class="chip" type="button" data-f="all">Todo<small>'+prods.length+'</small></button>'+cats.map(c=>'<button class="chip" type="button" data-f="'+esc(c)+'">'+esc(CATN[c]||c)+'<small>'+prods.filter(p=>p.c===c).length+'</small></button>').join('');
+ const prods=ALL.filter(p=>p.sec==='productos'),cats=(B.categorias||[]).filter(c=>prods.some(p=>p.c===c));
+ $('flt').innerHTML='<button type="button" data-f="all">Todo ('+prods.length+')</button>'+cats.map(c=>'<button type="button" data-f="'+esc(c)+'">'+esc(CATN[c]||c)+' ('+prods.filter(p=>p.c===c).length+')</button>').join('');
  renderGrid();
  const pr=ALL.filter(p=>p.sec==='ultima');$('promo').hidden=!pr.length;$('pgrid').innerHTML=pr.map(card).join('');
  const rs=ALL.filter(p=>p.sec==='reserva');$('reserva').hidden=!rs.length;$('rgrid').innerHTML=rs.map(card).join('');
- const pick=[];cats.forEach(c=>prods.filter(p=>p.c===c).slice(0,2).forEach(p=>pick.push(p)));
- $('strip').innerHTML=pick.slice(0,4).map(p=>'<a href="#p/'+encodeURIComponent(p.id)+'"><div class="ph"><img src="'+esc(p.f||(p.fs||[])[0]||'')+'" alt="'+esc(p.n)+'" width="1100" height="1100" fetchpriority="high"></div><div class="cap mono"><span>'+esc(p.n)+'</span><span>'+cop(p.p)+'</span></div></a>').join('');
+ const heroImgs=(B.hero&&B.hero.length?B.hero.map(src=>({src,id:''})):prods.filter(p=>p.c==='Inferiores').slice(0,3).map(p=>({src:fs(p)[0],id:p.id})));
+ $('hero').innerHTML=heroImgs.map((h,i)=>'<a href="'+(h.id?'#p/'+encodeURIComponent(h.id):'#catalogo')+'"><img src="'+esc(h.src)+'" alt="" width="1100" height="1100"'+(i?' loading="lazy"':' fetchpriority="high"')+'></a>').join('')+'<div class="tx"><h1>'+esc(B.heroTitulo||'nuevo drop')+'</h1><span>ver todo</span></div>';
+ $('hero').querySelector('.tx').style.pointerEvents='none';
  $('manp').textContent=B.manifiesto||'';
- const so=B.social||{};$('soc').innerHTML=Object.keys(so).filter(k=>so[k]).map(k=>'<a href="'+esc(so[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>').join('');
- const num=String(WA).replace(/^57/,'');$('watxt').textContent='WhatsApp '+num.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+ const so=B.social||{};$('fnav').insertAdjacentHTML('beforeend',Object.keys(so).filter(k=>so[k]).map(k=>'<a href="'+esc(so[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>').join(''));
+ const num=String(WA).replace(/^57/,'');$('wanum').textContent=num.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
  if(B.ga&&/^G-[A-Z0-9]+$/.test(B.ga)){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+B.ga;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',B.ga)}
  const ld={'@context':'https://schema.org','@type':'ItemList','itemListElement':ALL.filter(p=>p.sec!=='reserva').map((p,i)=>({'@type':'ListItem','position':i+1,'item':{'@type':'Product','name':p.n,'image':'https://ashenco-catalogo.github.io/'+(p.f||''),'description':p.d||p.n,'brand':{'@type':'Brand','name':'ashen co.'},'offers':{'@type':'Offer','price':p.p,'priceCurrency':'COP','availability':'https://schema.org/InStock','url':'https://ashenco-catalogo.github.io/#p/'+p.id}}}))};
  const sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
  updBag();route();
 }
+function sideSizes(){
+ const p=CUR,sz=sizesOf(p),r=recFor(p);
+ if(!CURS&&r&&r.hit)CURS=r.hit;
+ return sz.length?'<div class="lb"><span>Talla</span><button type="button" class="u" data-fit>'+(FIT?'Cambiar mis medidas':'¿Cuál es mi talla?')+'</button></div><div class="sizes" id="sizes">'+sz.map(s=>'<button class="size" type="button" aria-pressed="'+(s===CURS)+'">'+esc(s)+(r&&r.hit===s?'<span class="rc">●</span>':'')+'</button>').join('')+'</div><p class="rec" id="rec">'+recText(p)+'</p>':'';
+}
 function openP(id){
  const p=BYID[id];if(!p){closeP();return}
- CUR=p;const sz=sizesOf(p);CURS=sz.length===1?sz[0]:null;
- const fs=(p.fs&&p.fs.length?p.fs:[p.f]).filter(Boolean);
+ if(!CUR)SY=scrollY;CUR=p;const sz=sizesOf(p);CURS=sz.length===1?sz[0]:null;
+ const f=fs(p),cta=p.sec==='reserva'?'Reservar por WhatsApp':'Pedir por WhatsApp';
  const rel=ALL.filter(x=>x.sec==='productos'&&x.id!==p.id&&x.c!==p.c).slice(0,4);
- const more=rel.length?rel:ALL.filter(x=>x.sec==='productos'&&x.id!==p.id).slice(0,4);
- const tb=p.t&&p.t.rows&&p.t.rows.length?'<details open><summary class="mono">Medidas ('+esc(p.t.u||'cm')+')</summary><div class="in tbl"><table><thead><tr>'+p.t.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+p.t.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':'';
- const cta=p.sec==='reserva'?'Reservar por WhatsApp':'Pedir por WhatsApp';
- $('pv').innerHTML='<div class="pvh wrap"><a class="logo" href="#" data-close><img src="img/logo-dark.png" alt="" width="300" height="224">ashen co.</a><button class="x" type="button" data-close aria-label="Cerrar">✕</button></div>'+
- '<div class="wrap pvg"><div class="gw"><div class="gal" id="gal">'+fs.map((f,i)=>'<img src="'+esc(f)+'" alt="'+esc(p.n)+(i?' foto '+(i+1):'')+'" width="1100" height="1100"'+(i?' loading="lazy"':'')+'>').join('')+'</div>'+
- (fs.length>1?'<div class="dots" id="dots">'+fs.map((f,i)=>'<i class="'+(i?'':'on')+'"></i>').join('')+'</div><div class="thumbs">'+fs.map((f,i)=>'<img src="'+esc(f)+'" alt="" data-i="'+i+'" loading="lazy">').join('')+'</div>':'')+'</div>'+
- '<div class="pvi">'+'<div class="pb">'+badge(p)+'</div>'+'<h1>'+esc(p.n)+'</h1><p class="pr mono" style="margin:8px 0 0">'+price(p)+(p.antes>p.p?'<span class="off">-'+Math.round((1-p.p/p.antes)*100)+'%</span>':'')+'</p>'+(p.d?'<p class="lead">'+esc(p.d)+'</p>':'')+
- '<div class="acc">'+tb+'<details><summary class="mono">Envío y pago</summary><div class="in">Envío contraentrega a toda Colombia: pagas cuando recibes. También puedes pagar por adelantado. Te confirmamos el costo y el tiempo de entrega según tu ciudad.</div></details><details><summary class="mono">Cómo pedir</summary><div class="in">Elige tu talla y toca "'+cta+'". Se abre WhatsApp con el pedido escrito; solo lo envías y te respondemos.</div></details></div></div>'+
- '<div class="pvb">'+(sz.length?'<div class="lbl mono"><span>Talla</span>'+(p.t?'<a href="#" data-tbl>Ver medidas</a>':'')+'</div><div class="sizes" id="sizes">'+sz.map(s=>'<button class="size mono" type="button" aria-pressed="'+(s===CURS)+'">'+esc(s)+'</button>').join('')+'</div><p class="warn" id="warn"></p>':'')+
- '<div class="buy"><a class="btn" href="#" data-buy>'+WAI+esc(cta)+'</a>'+(p.sec!=='reserva'?'<button class="btn o" type="button" data-addp>Agregar al pedido</button>':'')+'</div>'+
- '<ul class="pts"><li>'+OKI+'Pagas cuando te llega</li><li>'+OKI+'Envíos a toda Colombia</li><li>'+OKI+(p.sec==='ultima'?'Última talla disponible':'Unidades limitadas')+'</li></ul></div>'+
- (more.length?'<div class="rel"><h2>Combínalo con</h2><div class="grid">'+more.map(card).join('')+'</div></div>':'')+'</div>'+
- '<div class="mob"><a class="btn" href="#" data-buy>'+WAI+esc(cta)+'</a>'+(p.sec!=='reserva'?'<button class="btn o" type="button" data-addp aria-label="Agregar al pedido">+ Pedido</button>':'')+'</div>';
+ $('pv').innerHTML='<div class="hd"><div><button type="button" data-close>← Volver</button></div><a class="logo" href="#" data-close>ashen co.</a><div class="r"><button type="button" data-bag>Pedido (<span class="bn">'+lines().length+'</span>)</button></div></div>'+
+ '<div class="pg"><div><div class="gal" id="gal">'+f.map((s,i)=>'<div><img src="'+esc(s)+'" alt="'+esc(p.n)+(i?' foto '+(i+1):'')+'" width="1100" height="1100"'+(i?' loading="lazy"':'')+'></div>').join('')+'</div>'+(f.length>1?'<p class="cnt" id="cnt">1 / '+f.length+'</p>':'')+'</div>'+
+ '<div class="side"><h1>'+esc(p.n)+'</h1><div class="p">'+price(p)+'</div>'+(p.d?'<p class="d">'+esc(p.d)+'</p>':'')+
+ '<div id="szw">'+sideSizes()+'</div>'+
+ '<div class="buy"><button class="btn" type="button" data-buy>'+WAI+esc(cta)+'</button>'+(p.sec!=='reserva'?'<button class="btn o" type="button" data-addp>Añadir al pedido</button>':'')+'</div>'+
+ '<div class="acc"><details><summary>Envío y pago</summary><div class="in">Contraentrega a toda Colombia: pagas cuando recibes. También puedes pagar por adelantado. Te confirmamos costo y tiempo de entrega según tu ciudad.</div></details><details><summary>Cómo pedir</summary><div class="in">Elige tu talla y toca "'+esc(cta)+'". Se abre WhatsApp con el pedido escrito; solo lo envías y te respondemos.</div></details><details><summary>Unidades</summary><div class="in">'+(p.sec==='ultima'?'Queda una sola talla de esta prenda.':'Unidades limitadas. Te confirmamos disponibilidad antes de enviar.')+'</div></details></div></div></div>'+
+ (rel.length?'<div class="rel"><h2>Combínalo con</h2><div class="grid">'+rel.map(card).join('')+'</div></div>':'')+
+ '<div class="mob"><button class="btn" type="button" data-buy>'+WAI+esc(cta)+'</button>'+(p.sec!=='reserva'?'<button class="btn o" type="button" data-addp>+ Pedido</button>':'')+'</div>';
  $('pv').classList.add('on');$('pv').scrollTop=0;document.documentElement.style.overflow='hidden';
  document.title=p.n+' · ashen co.';track('view_item',{item_name:p.n,value:p.p,currency:'COP'});
- const g=$('gal'),dots=$('dots');if(g&&dots)g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/(g.clientWidth||1));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+ const g=$('gal'),c=$('cnt');if(g&&c)g.addEventListener('scroll',()=>{c.textContent=(Math.round(g.scrollLeft/(g.clientWidth||1))+1)+' / '+f.length},{passive:true});
 }
-function closeP(){$('pv').classList.remove('on');$('pv').innerHTML='';CUR=null;document.documentElement.style.overflow='';document.title='ashen co. · Novamen y camisetas de pedrería'}
-function needSize(){const sz=CUR?sizesOf(CUR):[];if(sz.length>1&&!CURS){const w=$('warn');if(w){w.textContent='Elige tu talla primero.';$('sizes').scrollIntoView({block:'center',behavior:'smooth'})}return true}return false}
-function itemTxt(p,s){return p.n+(s?' · talla '+s:'')+' · '+cop(p.p)}
+function closeP(){$('pv').classList.remove('on');$('pv').innerHTML='';CUR=null;document.documentElement.style.overflow='';document.title='ashen co.'}
+function needSize(){const sz=CUR?sizesOf(CUR):[];if(sz.length>1&&!CURS){const r=$('rec');if(r){r.innerHTML='<span class="warn">Elige tu talla primero.</span>';$('sizes').scrollIntoView({block:'center',behavior:'smooth'})}return true}return false}
+const fitTxt=()=>FIT&&FIT.h&&FIT.w?' (mido '+FIT.h+' cm y peso '+FIT.w+' kg)':'';
+const itemTxt=(p,s)=>p.n+(s?' · talla '+s:'')+' · '+cop(p.p);
 function buyNow(){
  if(needSize())return;const p=CUR;
- const t=p.sec==='reserva'?'Hola ashen co. 👋 Quiero reservar: '+itemTxt(p,CURS)+(p.fecha?' (llega: '+p.fecha+')':'')+'. ¿Cómo la aparto?':'Hola ashen co. 👋 Quiero pedir: '+itemTxt(p,CURS)+'. ¿Está disponible? Pago contraentrega.';
- track('begin_checkout',{value:p.p,currency:'COP',item_name:p.n});window.open(waUrl(t),'_blank','noopener');
+ const t=p.sec==='reserva'?'Hola ashen co. 👋 Quiero reservar: '+itemTxt(p,CURS)+'. ¿Cómo la aparto?':'Hola ashen co. 👋 Quiero pedir: '+itemTxt(p,CURS)+fitTxt()+'. ¿Está disponible? Pago contraentrega.';
+ track('begin_checkout',{value:p.p,currency:'COP',item_name:p.n});openWA(t);
 }
-function addCur(){if(needSize())return;SEL.push({id:CUR.id,s:CURS||''});save();toast('Agregado a tu pedido');track('add_to_cart',{item_name:CUR.n,value:CUR.p,currency:'COP'})}
-function save(){try{localStorage.setItem('ac-sel',JSON.stringify(SEL))}catch(e){}updBag()}
-function lines(){return SEL.map((x,i)=>({i,p:BYID[x.id],s:x.s})).filter(x=>x.p)}
+function addCur(){if(needSize())return;SEL.push({id:CUR.id,s:CURS||''});lss('ac-sel',SEL);updBag();toast('Añadido al pedido');track('add_to_cart',{item_name:CUR.n,value:CUR.p,currency:'COP'})}
+const lines=()=>SEL.map((x,i)=>({i,p:BYID[x.id],s:x.s})).filter(x=>x.p);
 function updBag(){
  const L=lines(),n=L.length,tot=L.reduce((a,x)=>a+(+x.p.p||0),0);
- $('bagn').textContent=n;$('bagbar').classList.toggle('on',n>0);$('wafab').style.display=n>0?'none':'';
- $('bagt').innerHTML=n+(n===1?' prenda':' prendas')+'<small>Total '+cop(tot)+'</small>';
+ $('bagn').textContent=n;document.querySelectorAll('.bn').forEach(e=>e.textContent=n);
+ $('bagbar').classList.toggle('on',n>0);$('wa').style.display=n>0?'none':'';
+ $('bagt').textContent='Tu pedido · '+n+(n===1?' prenda':' prendas')+' · '+cop(tot);
 }
+function openD(id){['bag','fit','menu'].forEach(k=>$(k).classList.toggle('on',k===id));$('ov').classList.add('on')}
+function closeD(){['bag','fit','menu'].forEach(k=>$(k).classList.remove('on'));$('ov').classList.remove('on')}
 function openBag(){
- const L=lines(),tot=L.reduce((a,x)=>a+(+x.p.p||0),0);let f={};try{f=JSON.parse(localStorage.getItem('ac-f')||'{}')}catch(e){}
- $('sheet').innerHTML='<div class="pvh"><b style="font-size:20px;letter-spacing:-.02em">Mi pedido</b><button class="x" type="button" data-cb aria-label="Cerrar">✕</button></div>'+
- (L.length?L.map(x=>'<div class="line"><img src="'+esc(x.p.f||'')+'" alt=""><div><div class="nm mono">'+esc(x.p.n)+'</div><small>'+(x.s?'Talla '+esc(x.s)+' · ':'')+cop(x.p.p)+'</small></div><button type="button" data-rm="'+x.i+'">Quitar</button></div>').join('')+
- '<div class="tot"><span>Total prendas</span><span class="mono">'+cop(tot)+'</span></div><p class="note" style="margin-top:0">El envío se confirma por WhatsApp según tu ciudad.</p>'+
+ const L=lines(),tot=L.reduce((a,x)=>a+(+x.p.p||0),0),f=ls('ac-f',{});
+ $('bag').innerHTML='<div class="dh"><b>Tu pedido ('+L.length+')</b><button type="button" data-x>Cerrar</button></div><div class="db">'+
+ (L.length?L.map(x=>'<div class="line"><div class="ph"><img src="'+esc(x.p.f||'')+'" alt=""></div><div>'+esc(x.p.n)+'<small>'+(x.s?'Talla '+esc(x.s)+' · ':'')+cop(x.p.p)+'</small></div><button type="button" data-rm="'+x.i+'">Quitar</button></div>').join('')+
+ '<div class="tot"><span>Total prendas</span><span>'+cop(tot)+'</span></div><p class="note" style="margin:0 0 8px">El envío se confirma por WhatsApp según tu ciudad.</p>'+
  '<div class="fld"><label for="fn">Nombre</label><input id="fn" autocomplete="name" value="'+esc(f.n||'')+'"></div>'+
  '<div class="fld"><label for="fc">Ciudad</label><input id="fc" autocomplete="address-level2" value="'+esc(f.c||'')+'"></div>'+
  '<div class="fld"><label for="fd">Dirección</label><input id="fd" autocomplete="street-address" value="'+esc(f.d||'')+'"></div>'+
- '<div class="fld"><label for="fp">Forma de pago</label><select id="fp"><option>Contraentrega</option><option'+(f.p==='Pago anticipado'?' selected':'')+'>Pago anticipado</option></select></div>'+
- '<div class="buy"><a class="btn" href="#" data-send>'+WAI+'Enviar pedido por WhatsApp</a></div><p class="note">Se abre WhatsApp con tu pedido escrito. Nada se cobra aquí.</p>'
- :'<p class="empty">Tu pedido está vacío. Toca una prenda y elige "Agregar al pedido".</p><a class="btn" href="#catalogo" data-cb style="width:100%">Ver catálogo</a>');
- $('sheet').classList.add('on');$('ov').classList.add('on');
+ '<div class="fld"><label for="fp">Pago</label><select id="fp"><option>Contraentrega</option><option'+(f.p==='Pago anticipado'?' selected':'')+'>Pago anticipado</option></select></div></div>'+
+ '<div class="df"><button class="btn" type="button" data-send>'+WAI+'Enviar pedido por WhatsApp</button><p class="note">Se abre WhatsApp con tu pedido escrito. Aquí no se cobra nada.</p></div>'
+ :'<p class="empty" style="padding-left:0">Tu pedido está vacío.</p><a class="btn" href="#catalogo" data-x>Ver catálogo</a></div>');
+ openD('bag');
 }
-function closeBag(){$('sheet').classList.remove('on');$('ov').classList.remove('on')}
 function send(){
- const v=id=>($(id)&&$(id).value||'').trim(),L=lines(),tot=L.reduce((a,x)=>a+(+x.p.p||0),0);
- const f={n:v('fn'),c:v('fc'),d:v('fd'),p:v('fp')};try{localStorage.setItem('ac-f',JSON.stringify(f))}catch(e){}
- const t='Hola ashen co. 👋 Quiero hacer este pedido:\n'+L.map(x=>'• '+itemTxt(x.p,x.s)).join('\n')+'\nTotal prendas: '+cop(tot)+
- '\n\nNombre: '+(f.n||'')+'\nCiudad: '+(f.c||'')+'\nDirección: '+(f.d||'')+'\nPago: '+f.p;
- track('begin_checkout',{value:tot,currency:'COP'});window.open(waUrl(t),'_blank','noopener');
+ const v=id=>($(id)&&$(id).value||'').trim(),L=lines(),tot=L.reduce((a,x)=>a+(+x.p.p||0),0),f={n:v('fn'),c:v('fc'),d:v('fd'),p:v('fp')};lss('ac-f',f);
+ openWA('Hola ashen co. 👋 Quiero hacer este pedido:\n'+L.map(x=>'• '+itemTxt(x.p,x.s)).join('\n')+'\nTotal prendas: '+cop(tot)+(fitTxt()?'\nMedidas:'+fitTxt().replace(/[()]/g,''):'')+'\n\nNombre: '+f.n+'\nCiudad: '+f.c+'\nDirección: '+f.d+'\nPago: '+f.p);
+ track('begin_checkout',{value:tot,currency:'COP'});
 }
+function openFit(){
+ const v=FIT||{};
+ $('fit').innerHTML='<div class="dh"><b>Encuentra tu talla</b><button type="button" data-x>Cerrar</button></div><div class="db fit">'+
+ '<p style="margin:16px 0 0;color:#444">Pon tu estatura y tu peso. Te marcamos la talla recomendada en cada prenda.</p>'+
+ '<label for="fh">Estatura (cm)</label><input id="fh" type="number" inputmode="numeric" min="140" max="210" placeholder="Ej. 172" value="'+esc(v.h||'')+'">'+
+ '<label for="fw">Peso (kg)</label><input id="fw" type="number" inputmode="numeric" min="35" max="160" placeholder="Ej. 68" value="'+esc(v.w||'')+'">'+
+ '<label>¿Cómo te gusta que quede?</label><div class="seg" id="seg"><button type="button" data-v="normal" aria-pressed="'+(v.f!=='holgado')+'">A tu medida</button><button type="button" data-v="holgado" aria-pressed="'+(v.f==='holgado')+'">Holgado</button></div>'+
+ '<div class="res" id="res"></div><p class="note">Es una recomendación aproximada. Si dudas entre dos tallas, escríbenos con tus medidas.</p></div>'+
+ '<div class="df"><button class="btn" type="button" data-fitok>Guardar mis medidas</button></div>';
+ openD('fit');calcFit();
+}
+function readFit(){const h=+$('fh').value,w=+$('fw').value,f=($('seg').querySelector('[aria-pressed=true]')||{}).dataset?.v||'normal';return (h>=140&&h<=210&&w>=35&&w<=160)?{h,w,f}:null}
+function calcFit(){
+ const r=$('res');if(!r)return;const v=readFit();
+ if(!v){r.innerHTML='<small>Escribe tu estatura y tu peso para ver tu talla.</small>';return}
+ const old=FIT;FIT=v;
+ const pn=recFor({o:['28','30','32','34','36','38']}),tp=recFor({o:['S','M','L','XL','XXL']});
+ FIT=old;
+ r.innerHTML='<small>Pantalón</small><b>'+pn.want+'</b><small>Camiseta</small><b>'+tp.want+'</b>';
+}
+function saveFit(){const v=readFit();if(!v){$('res').innerHTML='<small class="warn">Revisa la estatura (140–210 cm) y el peso (35–160 kg).</small>';return}
+ FIT=v;lss('ac-fit',FIT);closeD();toast('Medidas guardadas');track('size_finder',{height:v.h,weight:v.w});if(CUR){CURS=null;const s=sizesOf(CUR);if(s.length===1)CURS=s[0];$('szw').innerHTML=sideSizes()}}
 function route(){const m=location.hash.match(/^#p\/(.+)$/);if(m&&D)openP(decodeURIComponent(m[1]));else if($('pv').classList.contains('on'))closeP()}
 document.addEventListener('click',e=>{
  const t=e.target;
- const w=t.closest('[data-wa]');if(w){e.preventDefault();track('contact',{method:'whatsapp'});window.open(waUrl(w.dataset.wa),'_blank','noopener');return}
- const ch=t.closest('.chip');if(ch){setF(ch.dataset.f);return}
- const nf=t.closest('.nav a[data-f]');if(nf){setF(nf.dataset.f)}
- if(t.closest('[data-close]')){e.preventDefault();if(location.hash.indexOf('#p/')===0)history.length>1?history.back():(location.hash='catalogo');else closeP();return}
- const sb=t.closest('.size');if(sb){CURS=sb.textContent;[...$('sizes').children].forEach(b=>b.setAttribute('aria-pressed',b===sb));$('warn').textContent='';return}
- if(t.closest('[data-buy]')){e.preventDefault();buyNow();return}
+ const w=t.closest('[data-wa]');if(w){e.preventDefault();track('contact',{method:'whatsapp'});openWA(w.dataset.wa);return}
+ const fb=t.closest('[data-f]');if(fb){setF(fb.dataset.f)}
+ if(t.closest('[data-x]')||t===$('ov')){closeD()}
+ if(t.closest('[data-x]')||t===$('ov'))return;
+ if(t.closest('[data-close]')){e.preventDefault();history.replaceState(null,'',location.pathname+location.search);closeP();scrollTo(0,SY);return}
+ const sb=t.closest('.size');if(sb){CURS=sb.firstChild.textContent;[...$('sizes').children].forEach(b=>b.setAttribute('aria-pressed',b===sb));$('rec').innerHTML=recText(CUR);return}
+ if(t.closest('[data-buy]')){buyNow();return}
  if(t.closest('[data-addp]')){addCur();return}
- if(t.closest('[data-tbl]')){e.preventDefault();const d=$('pv').querySelector('.acc details');if(d){d.open=true;d.scrollIntoView({block:'center',behavior:'smooth'})}return}
- const th=t.closest('.thumbs img');if(th){const g=$('gal');g.scrollTo({left:g.clientWidth*th.dataset.i,behavior:'smooth'});return}
- if(t.closest('#bagb')||t.closest('#bagbar')){openBag();return}
- if(t.closest('[data-cb]')||t===$('ov')){closeBag();return}
- const rm=t.closest('[data-rm]');if(rm){SEL.splice(+rm.dataset.rm,1);save();openBag();return}
- if(t.closest('[data-send]')){e.preventDefault();send();return}
+ if(t.closest('[data-bag]')){openBag();return}
+ if(t.closest('[data-fit]')){e.preventDefault();openFit();return}
+ if(t.closest('[data-menu]')){openD('menu');return}
+ const sg=t.closest('#seg button');if(sg){[...$('seg').children].forEach(b=>b.setAttribute('aria-pressed',b===sg));calcFit();return}
+ if(t.closest('[data-fitok]')){saveFit();return}
+ const rm=t.closest('[data-rm]');if(rm){SEL.splice(+rm.dataset.rm,1);lss('ac-sel',SEL);updBag();openBag();return}
+ if(t.closest('[data-send]')){send();return}
 });
+document.addEventListener('input',e=>{if(e.target.id==='fh'||e.target.id==='fw')calcFit()});
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('sheet').classList.contains('on'))closeBag();else if(CUR)location.hash='catalogo'}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('ov').classList.contains('on'))closeD();else if(CUR){history.replaceState(null,'',location.pathname+location.search);closeP();scrollTo(0,SY)}}});
 try{if(localStorage.getItem('ac-gh'))$('own').hidden=false}catch(e){}
-window.__dp.then(x=>{if(!x||!x.productos){$('grid').innerHTML='<p class="empty">No pudimos cargar el catálogo. <a href="'+waUrl('Hola ashen co. 👋 Quiero ver el catálogo')+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>';return}D=x;render()});
+window.__dp.then(x=>{if(!x||!x.productos){$('grid').innerHTML='<p class="empty">No pudimos cargar el catálogo. <a class="u" href="'+waUrl('Hola ashen co. 👋 Quiero ver el catálogo')+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>';return}D=x;render()});
 }
 </script>
 </body>
