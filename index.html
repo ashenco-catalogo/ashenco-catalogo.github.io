@@ -45,9 +45,15 @@ h1,h2,h3,.hf{font-family:var(--hf);letter-spacing:-.045em;line-height:1}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hd .r{display:flex;justify-content:flex-end;gap:18px}
 .mbtn{display:none}
-.hero{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ph)}
-.hero a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--ph)}
-.hero img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.hero{position:relative;height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:520px;max-height:980px;overflow:hidden;background:#111}
+.hero .sl{position:absolute;inset:0;opacity:0;animation:hkb 12s infinite}
+.hero .sl img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@keyframes hkb{0%{opacity:0;transform:scale(1.1)}5%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.6))}
+.hero .tx{position:absolute;left:0;right:0;bottom:8%;z-index:2;text-align:center;color:#fff;padding:0 18px}
+.hero .tx small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.hero .tx h2{font-weight:500;font-size:clamp(60px,11vw,160px);margin:0 0 24px;line-height:.92}
+.hero .tx a{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 30px;background:#fff;color:#111;font-size:15px;font-weight:500}
 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:34px var(--g) 14px}
 .bar h2{font-weight:500;font-size:30px;margin:0}
 .flt{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;color:var(--mu)}
@@ -182,8 +188,6 @@ footer .c{color:var(--mu)}
 @media (max-width:820px){
 .grid,.rel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hd nav.l{display:none}.mbtn{display:block}
-.hero{grid-template-columns:minmax(0,1fr)}
-.hero a:not(:first-child){display:none}
 .info{grid-template-columns:minmax(0,1fr)}
 .info div{border-left:0;border-top:1px solid var(--ln)}
 .info div:first-child{border-top:0}
@@ -385,8 +389,11 @@ function render(){
  renderGrid();
  const pr=ALL.filter(p=>p.sec==='ultima');$('promo').hidden=!pr.length;$('pgrid').innerHTML=pr.map(card).join('');
  const rs=ALL.filter(p=>p.sec==='reserva');$('reserva').hidden=!rs.length;$('rgrid').innerHTML=rs.map(card).join('');
- const heroImgs=(B.hero&&B.hero.length?B.hero.map(src=>({src,id:''})):prods.filter(p=>p.c==='Inferiores').slice(0,3).map(p=>({src:fs(p)[0],id:p.id})));
- $('hero').innerHTML=heroImgs.map((h,i)=>'<a href="'+(h.id?'#p/'+encodeURIComponent(h.id):'#catalogo')+'"><img src="'+esc(h.src)+'" alt="" width="1100" height="1100"'+(i?' loading="lazy"':' fetchpriority="high"')+'></a>').join('');
+ const own=src=>{const p=ALL.find(q=>fs(q).includes(src));return p?p.id:''};
+ const heroImgs=(B.hero&&B.hero.length?B.hero:prods.filter(p=>p.c==='Inferiores').slice(0,4).map(p=>fs(p)[0])).slice(0,4);
+ const hn=heroImgs.length,hd=3;
+ $('hero').innerHTML=heroImgs.map((src,i)=>{const id=own(src);return '<a class="sl" href="'+(id?'#p/'+encodeURIComponent(id):'#catalogo')+'" style="'+(hn===1?'opacity:1;animation:none':'animation-duration:'+(hn*hd)+'s;animation-delay:'+(i*hd)+'s')+'"><img src="'+esc(src)+'" alt="" width="1100" height="1100"'+(i?' loading="lazy"':' fetchpriority="high"')+'></a>'}).join('')
+  +'<div class="tx"><small>'+esc(B.heroKicker||'Unidades limitadas · Pagas al recibir')+'</small><h2 class="hf">'+esc(B.heroTitulo||'Nuevo drop')+'</h2><a href="#catalogo">'+esc(B.heroBoton||'Ver el drop')+'</a></div>';
  $('manp').textContent=B.manifiesto||'';if(B.cambios){$('fqc').hidden=false;$('fqct').textContent=B.cambios}
  const so=B.social||{};$('fnav').insertAdjacentHTML('beforeend',Object.keys(so).filter(k=>so[k]).map(k=>'<a href="'+esc(so[k])+'" target="_blank" rel="noopener">'+esc(k)+'</a>').join(''));
  const num=String(WA).replace(/^57/,'');$('wanum').textContent=num.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
