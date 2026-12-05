@@ -421,7 +421,7 @@ function renderSz(){const all=[...new Set(ALL.filter(p=>p.sec!=='reserva').flatM
 function renderGrid(){
  const list=ALL.filter(p=>p.sec==='productos'&&(F==='all'||p.c===F)&&hasSz(p));
  $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">'+(FS?'No hay prendas en talla '+esc(FS)+' en esta sección. Mira abajo en Última talla o quita el filtro.':'No hay prendas aquí ahora.')+'</p>';
- renderSz();const pr=ALL.filter(p=>p.sec==='ultima'&&hasSz(p));$('promo').hidden=!pr.length;$('pgrid').innerHTML=pr.map(card).join('');
+ renderSz();const pr=ALL.filter(p=>p.sec==='ultima'&&(F==='all'||p.c===F)&&hasSz(p));$('promo').hidden=!pr.length;$('pgrid').innerHTML=pr.map(card).join('');
  try{if(matchMedia('(hover:none)').matches&&!sessionStorage.getItem('ac-cpeek')){const c=$('grid').querySelector('.card .cdots');if(c){sessionStorage.setItem('ac-cpeek',1);c.closest('.card').classList.add('peek')}}}catch(e){}
  [...$('flt').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===F));
 }
