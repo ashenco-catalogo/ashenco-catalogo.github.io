@@ -35,7 +35,23 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 .u{text-decoration:underline;text-underline-offset:3px}
 .ann{margin:0;text-align:center;font-size:12px;padding:7px var(--g);background:var(--ink);color:#fff}
-header{position:sticky;top:0;z-index:40;background:#fff}
+header{position:sticky;top:0;z-index:40;background:#fff;transition:background .35s,color .35s,box-shadow .35s}
+body.top header{background:transparent;color:#fff}
+body.top header .bagb{border-color:#fff}
+#hero{margin-top:-52px;min-height:calc(100svh - 33px);padding-top:100px}
+header.sc{box-shadow:0 1px 0 var(--ln)}
+.logo .mk{display:inline-block;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1;width:0;opacity:0;transform-style:preserve-3d;transition:width .35s,opacity .35s;animation:spin 5s linear infinite}
+header.sc .logo .mk{width:22px;opacity:1}
+@keyframes spin{from{transform:perspective(200px) rotateY(0)}to{transform:perspective(200px) rotateY(360deg)}}
+.hd .r .fitb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#111;color:#fff;border:1px solid #111;font-weight:500}
+.hd .r .fitb svg{width:15px;height:15px}
+body.top .hd .r .fitb{border-color:#fff}
+.hd .r .fitb:hover{text-decoration:none!important;opacity:.85}
+.szf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 var(--g) 18px}
+.szf>span{font-size:13px;color:var(--mu);margin-right:4px}
+.szf button{min-width:40px;height:34px;padding:0 10px;border:1px solid #cfcfcf;background:#fff;font-size:13px;font-weight:500}
+.szf button[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+.szf .clr{border:0;min-width:0;text-decoration:underline;text-underline-offset:3px;color:var(--mu);background:none}
 .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;padding:0 var(--g)}
 .hd nav{display:flex;gap:18px}
 .hd nav a:hover,.hd .r button:hover{text-decoration:underline;text-underline-offset:3px}
@@ -227,7 +243,9 @@ footer{grid-template-columns:minmax(0,1fr)}
 .flt{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
 .flt button{white-space:nowrap}
 #flt{font-size:24px;gap:16px}
-.hd .r .fitb{display:none}
+.hd .r .fitb{height:30px;padding:0 9px}.hd .r .fitb .t{display:none}
+.hd .r{gap:6px}.hd .bagb{font-size:13px;padding:0 8px}.logo{font-size:17px;gap:4px}.logo .mk{font-size:19px}header.sc .logo .mk{width:16px}.hd{grid-template-columns:auto 1fr auto;gap:8px}.hd .logo{justify-self:center}
+.szf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.szf::-webkit-scrollbar{display:none}.szf button{flex:0 0 auto}
 .meta{flex-direction:column;gap:1px}
 .meta .p{text-align:left}
 .meta .n{white-space:normal}
@@ -261,8 +279,8 @@ footer{grid-template-columns:minmax(0,1fr)}
 <header>
  <div class="hd">
   <div><button class="mbtn" type="button" data-menu>Menú</button><nav class="l" aria-label="Secciones"><a href="#catalogo" data-f="Inferiores">Pantalones</a><a href="#catalogo" data-f="Superiores">Camisetas</a><a href="#promo">Promoción</a></nav></div>
-  <a class="logo" href="#top" aria-label="ashen co. inicio">ashen co.</a>
-  <div class="r"><button class="fitb" type="button" data-fit>Mi talla</button><button class="bagb" type="button" data-bag>Carrito (<span id="bagn">0</span>)</button></div>
+  <a class="logo" href="#top" aria-label="ashen co. inicio"><span class="mk" aria-hidden="true">a.</span>ashen co.</a>
+  <div class="r"><button class="fitb" type="button" data-fit aria-label="Mi talla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span class="t">Mi talla</span></button><button class="bagb" type="button" data-bag>Carrito (<span id="bagn">0</span>)</button></div>
  </div>
 </header>
 
@@ -272,6 +290,7 @@ footer{grid-template-columns:minmax(0,1fr)}
  <section id="catalogo">
   <h1 class="vh">ashen co. — pantalones y camisetas streetwear en Colombia</h1>
   <div class="bar"><div class="flt" id="flt" role="toolbar" aria-label="Filtrar"></div></div>
+  <div class="szf" id="szf" role="toolbar" aria-label="Filtrar por talla"></div>
   <div class="grid" id="grid"><p class="empty">Cargando…</p></div>
  </section>
 
@@ -353,7 +372,7 @@ const colsOf=p=>{const m=p.cf||{},o=[];fs(p).forEach(f=>{const c=m[f];if(c&&!o.i
 const photoOf=(p,c)=>(c&&fs(p).find(f=>(p.cf||{})[f]===c))||fs(p)[0];
 const B2=()=>(D&&D.brand)||{};
 const T0=(()=>{let t=ls('ac-t0',0);if(!t){t=Date.now();lss('ac-t0',t)}return t})();
-const RS=()=>{const r=B2().descuento;if(r===false)return null;const o=Object.assign({codigo:'DROP10',pct:10,dias:3},r||{});o.fin=T0+o.dias*864e5;return Date.now()<o.fin?o:null};
+const RS=()=>null;
 const DSC=RS;
 const net=t=>{const o=DSC();return o?Math.round(t*(100-o.pct)/100/100)*100:t};
 const left=o=>{const ms=o.fin-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'};
@@ -395,12 +414,17 @@ function card(p){
  (b?'<span class="cdots">'+f.slice(0,4).map((x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</span>':'')+
  '<span class="plus" aria-hidden="true">+</span></div><div class="meta"><span class="n">'+esc(p.n)+(colsOf(p).length>1?'<span class="cc">'+colsOf(p).length+' colores</span>':'')+'</span><span class="p">'+price(p)+'</span></div></a>';
 }
+const szK=s=>String(s).split('/')[0].trim().toUpperCase();
+const hasSz=p=>!FS||sizesOf(p).some(s=>szK(s)===FS);
+function renderSz(){const all=[...new Set(ALL.filter(p=>p.sec!=='reserva').flatMap(p=>sizesOf(p).map(szK)))].filter(Boolean),L=['XS','S','M','L','XL','XXL'];all.sort((a,b)=>{const ia=L.indexOf(a),ib=L.indexOf(b);if(ia>=0||ib>=0)return(ia<0?99:ia)-(ib<0?99:ib);return(+a||999)-(+b||999)||a.localeCompare(b)});$('szf').innerHTML='<span>Talla</span>'+all.map(z=>'<button type="button" data-sz="'+esc(z)+'" aria-pressed="'+(z===FS)+'">'+esc(z)+'</button>').join('')+(FS?'<button type="button" class="clr" data-sz="">Quitar</button>':'')}
 function renderGrid(){
- const list=ALL.filter(p=>p.sec==='productos'&&(F==='all'||p.c===F));
- $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No hay prendas aquí ahora.</p>';
+ const list=ALL.filter(p=>p.sec==='productos'&&(F==='all'||p.c===F)&&hasSz(p));
+ $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">'+(FS?'No hay prendas en talla '+esc(FS)+' en esta sección. Mira abajo en Última talla o quita el filtro.':'No hay prendas aquí ahora.')+'</p>';
+ renderSz();const pr=ALL.filter(p=>p.sec==='ultima'&&hasSz(p));$('promo').hidden=!pr.length;$('pgrid').innerHTML=pr.map(card).join('');
  try{if(matchMedia('(hover:none)').matches&&!sessionStorage.getItem('ac-cpeek')){const c=$('grid').querySelector('.card .cdots');if(c){sessionStorage.setItem('ac-cpeek',1);c.closest('.card').classList.add('peek')}}}catch(e){}
  [...$('flt').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===F));
 }
+let FS='';
 function setF(f){F=f||'all';renderGrid()}
 function render(){
  const B=D.brand||{};WA=B.whatsapp||WA;
@@ -409,7 +433,6 @@ function render(){
  const prods=ALL.filter(p=>p.sec==='productos'),cats=(B.categorias||[]).filter(c=>prods.some(p=>p.c===c));
  $('flt').innerHTML='<button type="button" data-f="all">Todo<sup>'+prods.length+'</sup></button>'+cats.map(c=>'<button type="button" data-f="'+esc(c)+'">'+esc(CATN[c]||c)+'<sup>'+prods.filter(p=>p.c===c).length+'</sup></button>').join('');
  renderGrid();
- const pr=ALL.filter(p=>p.sec==='ultima');$('promo').hidden=!pr.length;$('pgrid').innerHTML=pr.map(card).join('');
  const rs=ALL.filter(p=>p.sec==='reserva');$('reserva').hidden=!rs.length;$('rgrid').innerHTML=rs.map(card).join('');
  const own=src=>{const k=src.replace('img/hero-','img/p-'),p=ALL.find(q=>fs(q).includes(k));return p?p.id:''};
  const heroImgs=(B.hero&&B.hero.length?B.hero:prods.filter(p=>p.c==='Inferiores').slice(0,4).map(p=>fs(p)[0])).slice(0,4);
@@ -542,6 +565,7 @@ function route(){if(location.hash==='#talla'&&D){openFit();return}const hf={'#pa
 document.addEventListener('click',e=>{
  const t=e.target;
  const w=t.closest('[data-wa]');if(w){e.preventDefault();track('contact',{method:'whatsapp'});openWA(w.dataset.wa);return}
+ const zb=t.closest('[data-sz]');if(zb){FS=zb.dataset.sz===FS?'':zb.dataset.sz;renderGrid();return}
  const fb=t.closest('[data-f]');if(fb){setF(fb.dataset.f)}
  if(t.closest('[data-x]')||t===$('ov')){closeD()}
  if(t.closest('[data-x]')||t===$('ov'))return;
@@ -559,6 +583,7 @@ document.addEventListener('click',e=>{
  const rm=t.closest('[data-rm]');if(rm){SEL.splice(+rm.dataset.rm,1);lss('ac-sel',SEL);updBag();openBag();return}
  if(t.closest('[data-send]')){send();return}
 });
+(()=>{const h=document.querySelector('header'),u=()=>{const top=scrollY<10;h.classList.toggle('sc',!top);document.body.classList.toggle('top',top)};addEventListener('scroll',u,{passive:true});u()})();
 document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('trk'))return;const k=Math.round(t.scrollLeft/(t.clientWidth||1)),d=t.parentNode.querySelector('.cdots');if(d)[...d.children].forEach((x,i)=>x.classList.toggle('on',i===k))},true);
 document.addEventListener('input',e=>{if(e.target.id==='fh'||e.target.id==='fw')calcFit()});
 addEventListener('hashchange',route);
