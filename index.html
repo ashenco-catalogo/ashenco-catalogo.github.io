@@ -71,19 +71,6 @@ h1,h2,h3,.hf{font-family:var(--hf);letter-spacing:-.045em;line-height:1}
 .hero .bs a.w{background:#fff;color:#111}
 .hero .bs svg{width:18px;height:18px}
 .hero .bg{position:absolute;inset:0;z-index:-1}
-.hero .spk{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hero .spk i{position:absolute;width:var(--s);height:var(--s);opacity:0;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 6px #fff);animation:twk var(--t) ease-in-out infinite;animation-delay:var(--d)}
-@keyframes twk{0%,55%,100%{opacity:0;transform:scale(.1) rotate(0)}70%{opacity:1;transform:scale(1) rotate(45deg)}85%{opacity:.7;transform:scale(.45) rotate(90deg)}}
-.band{background:#111;color:#fff;overflow:hidden;border-top:1px solid #222}
-.band div{display:flex;width:max-content;animation:mq 28s linear infinite}
-.band span{font-family:var(--hf);font-weight:600;font-size:clamp(28px,4.4vw,64px);letter-spacing:-.04em;line-height:1;padding:16px 0;white-space:nowrap}
-.band em{font-style:normal;display:inline-block;margin:0 .45em;animation:spin 4s linear infinite}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.band div,.band em{animation:none}}
-.hero .tx{position:relative;z-index:1}
-.hero .tx h2{background:linear-gradient(100deg,#fff 0 40%,#d9d9d9 45%,#fff 50%,#9a9a9a 55%,#fff 60% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 5s linear infinite}
-@keyframes shn{from{background-position:120% 0}to{background-position:-130% 0}}
-@media (prefers-reduced-motion:reduce){.hero .spk{display:none}.hero .tx h2{animation:none;color:#fff;background:none}}
 .hero .bg .sl{position:absolute;inset:0;opacity:0;animation:hkb 12s infinite}
 .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 60%,rgba(0,0,0,.25)),linear-gradient(0deg,rgba(0,0,0,.4),transparent 40%)}
@@ -301,8 +288,6 @@ footer{grid-template-columns:minmax(0,1fr)}
 <main id="top">
  <section class="hero" id="hero" aria-label="Destacados"></section>
 
- <div class="band" aria-hidden="true"><div><span>ashen co. <em>✦</em> pedrería <em>✦</em> baggy <em>✦</em> hecho para brillar <em>✦</em> ashen co. <em>✦</em> pedrería <em>✦</em> baggy <em>✦</em> hecho para brillar <em>✦</em>&nbsp;</span><span>ashen co. <em>✦</em> pedrería <em>✦</em> baggy <em>✦</em> hecho para brillar <em>✦</em> ashen co. <em>✦</em> pedrería <em>✦</em> baggy <em>✦</em> hecho para brillar <em>✦</em>&nbsp;</span></div></div>
-
  <section id="catalogo">
   <h1 class="vh">ashen co. — pantalones y camisetas streetwear en Colombia</h1>
   <div class="bar"><div class="flt" id="flt" role="toolbar" aria-label="Filtrar"></div></div>
@@ -457,8 +442,7 @@ function render(){
  const IG=SV('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),TT=SV('<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.3 4.4 5 4.6"/>');
  const scr=B.heroVideo?'<video src="'+esc(B.heroVideo)+'" autoplay muted loop playsinline'+(heroImgs[0]?' poster="'+esc(heroImgs[0])+'"':'')+'></video>':heroImgs.map((src,i)=>{const id=own(src);return '<a class="sl" href="'+(id?'#p/'+encodeURIComponent(id):'#catalogo')+'" style="'+(hn===1?'opacity:1;animation:none':'animation-duration:'+(hn*hd)+'s;animation-delay:'+(i*hd)+'s')+'"><img src="'+esc(src)+'" alt="" width="1100" height="1100"'+(i?' loading="lazy"':' fetchpriority="high"')+'></a>'}).join('');
  const bg=heroImgs.map((src,i)=>'<div class="sl" style="'+(hn===1?'opacity:1;animation:none':'animation-duration:'+(hn*hd)+'s;animation-delay:'+(i*hd)+'s')+'"><img src="'+esc(src)+'" alt="" width="1100" height="1100"'+(i?' loading="lazy"':' fetchpriority="high"')+'></div>').join('');
- const spk=Array.from({length:40},(_,k)=>{const r=n=>((Math.sin(k*12.9898+n*78.233)*43758.5453)%1+1)%1;return '<i style="left:'+(r(1)*100).toFixed(1)+'%;top:'+(r(2)*100).toFixed(1)+'%;--s:'+(12+r(3)*26).toFixed(0)+'px;--t:'+(2.5+r(4)*3).toFixed(1)+'s;--d:-'+(r(5)*6).toFixed(1)+'s"></i>'}).join('');
- $('hero').innerHTML='<div class="bg">'+bg+'</div><div class="spk" aria-hidden="true">'+spk+'</div><div class="tx"><small>'+esc(hdl?'Síguenos '+hdl:(B.heroKicker||'Unidades limitadas'))+'</small><h2 class="hf">'+esc(B.heroTitulo||'Nuevo drop')+'</h2><p>'+esc(B.heroTexto||'Lo mostramos en vivo en TikTok e Instagram. Aquí lo pides con precio y talla, y pagas cuando te llega.')+'</p>'
+ $('hero').innerHTML='<div class="bg">'+bg+'</div><div class="tx"><small>'+esc(hdl?'Síguenos '+hdl:(B.heroKicker||'Unidades limitadas'))+'</small><h2 class="hf">'+esc(B.heroTitulo||'Nuevo drop')+'</h2><p>'+esc(B.heroTexto||'Lo mostramos en vivo en TikTok e Instagram. Aquí lo pides con precio y talla, y pagas cuando te llega.')+'</p>'
   +(RS()?'<div><div class="cod"><b>'+esc(RS().codigo)+'</b><span></span></div></div>':'')
   +'<div class="bs"><a class="w" href="#catalogo">'+esc(B.heroBoton||'Ver el drop')+'</a>'+(so.TikTok?'<a href="'+esc(so.TikTok)+'" target="_blank" rel="noopener">'+TT+'TikTok</a>':'')+(so.Instagram?'<a href="'+esc(so.Instagram)+'" target="_blank" rel="noopener">'+IG+'Instagram</a>':'')+'</div></div>'
   ;
