@@ -416,7 +416,7 @@ function card(p){
  '<span class="plus" aria-hidden="true">+</span></div><div class="meta"><span class="n">'+esc(p.n)+(colsOf(p).length>1?'<span class="cc">'+colsOf(p).length+' colores</span>':'')+'</span><span class="p">'+price(p)+'</span></div></a>';
 }
 const szK=s=>String(s).split('/')[0].trim().toUpperCase();
-const hasSz=p=>!FS||sizesOf(p).some(s=>szK(s)===FS);
+const hasSz=p=>!FS||sizesOf(p).some(s=>szK(s)===FS||(/^[a-z]+\s*\/\s*[a-z]+$/i.test(s)&&s.toUpperCase().split('/').map(x=>x.trim()).includes(FS)));
 function renderSz(){const all=[...new Set(ALL.filter(p=>p.sec!=='reserva').flatMap(p=>sizesOf(p).map(szK)))].filter(Boolean),L=['XS','S','M','L','XL','XXL'];all.sort((a,b)=>{const ia=L.indexOf(a),ib=L.indexOf(b);if(ia>=0||ib>=0)return(ia<0?99:ia)-(ib<0?99:ib);return(+a||999)-(+b||999)||a.localeCompare(b)});$('szf').innerHTML='<span>Talla</span>'+all.map(z=>'<button type="button" data-sz="'+esc(z)+'" aria-pressed="'+(z===FS)+'">'+esc(z)+'</button>').join('')+(FS?'<button type="button" class="clr" data-sz="">Quitar</button>':'')}
 function renderGrid(){
  const list=ALL.filter(p=>p.sec==='productos'&&(F==='all'||p.c===F)&&hasSz(p));
