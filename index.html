@@ -168,7 +168,7 @@ footer .c{color:var(--mu)}
 .side .p s{font-size:20px;font-weight:400;letter-spacing:-.02em;color:var(--mu)}
 .side .d{color:#444;margin:14px 0 0;max-width:48ch}
 .lb{display:flex;justify-content:space-between;margin:22px 0 8px}
-.lb button{color:var(--mu)}
+.lb button{color:var(--mu)} .lb{align-items:center} .shipeta{display:flex;gap:10px;align-items:center;background:#111;color:#fff;padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.35} .shipeta svg{flex:none} .shipeta b{color:#fff} .lb button.fitp{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;min-height:40px;padding:0 16px;font-weight:600;font-size:14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s} .lb button.fitp:hover{transform:translateY(-1px)} .lb button.fitp:focus-visible{outline:2px solid #111;outline-offset:3px}
 .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
 .size{height:44px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);position:relative}
 .size[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -466,7 +466,7 @@ function galHTML(p){
 function sideSizes(){
  const p=CUR,sz=sizesOf(p),r=recFor(p);
  if(!CURS&&r&&r.hit)CURS=r.hit;
- return sz.length?'<div class="lb"><span>Talla</span><button type="button" class="u" data-fit>'+(FIT?'Cambiar mis medidas':'¿Cuál es mi talla?')+'</button></div><div class="sizes" id="sizes">'+sz.map(s=>'<button class="size" type="button" aria-pressed="'+(s===CURS)+'">'+esc(s)+(r&&r.hit===s?'<span class="rc">●</span>':'')+'</button>').join('')+'</div><p class="rec" id="rec">'+recText(p)+'</p>':'';
+ return sz.length?'<div class="lb"><span>Talla</span><button type="button" class="fitp" data-fit><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21z"/><path d="m7 11 2 2M10 8l2 2M13 5l2 2"/></svg>'+(FIT?'Cambiar mis medidas':'¿Cuál es mi talla?')+'</button></div><div class="sizes" id="sizes">'+sz.map(s=>'<button class="size" type="button" aria-pressed="'+(s===CURS)+'">'+esc(s)+(r&&r.hit===s?'<span class="rc">●</span>':'')+'</button>').join('')+'</div><p class="rec" id="rec">'+recText(p)+'</p>':'';
 }
 function openP(id){
  const p=BYID[id];if(!p){closeP();return}
@@ -513,7 +513,7 @@ function openBag(added){
  const L=lines(),tot=L.reduce((a,x)=>a+(+x.p.p||0),0),f=ls('ac-f',{});
  $('bag').innerHTML='<div class="dh"><b>'+(added?'✓ Agregado al carrito':'Tu carrito ('+L.length+')')+'</b><button type="button" data-x>Cerrar</button></div><div class="db">'+
  (L.length?shipTxt(L.length)+L.map(x=>'<div class="line"><div class="ph"><img src="'+esc(photoOf(x.p,x.c)||'')+'" alt=""></div><div>'+esc(x.p.n)+'<small>'+(x.c?esc(x.c)+' · ':'')+(x.s?'Talla '+esc(x.s)+' · ':'')+cop(x.p.p)+'</small></div><button type="button" data-rm="'+x.i+'">Quitar</button></div>').join('')+
- sugTxt(L)+(DSC()?'<div class="dsc"><span>Código '+esc(DSC().codigo)+' (−'+DSC().pct+'%) · vence en '+left(DSC())+'</span><span>−'+cop(tot-net(tot))+'</span></div>':'')+'<div class="tot"><span>Total prendas</span><span>'+cop(net(tot))+'</span></div><p class="note" style="margin:0 0 8px">Enviamos por <b>Interrapidísimo</b> a toda Colombia. Puedes recibir en tu casa o recogerlo en una oficina de Interrapidísimo. El costo del envío se confirma por WhatsApp según tu ciudad.</p>'+
+ sugTxt(L)+(DSC()?'<div class="dsc"><span>Código '+esc(DSC().codigo)+' (−'+DSC().pct+'%) · vence en '+left(DSC())+'</span><span>−'+cop(tot-net(tot))+'</span></div>':'')+'<div class="tot"><span>Total prendas</span><span>'+cop(net(tot))+'</span></div><div class="shipeta"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>El envío tarda de <b>2 a 4 días hábiles</b> máximo en llegar.</span></div><p class="note" style="margin:0 0 8px">Enviamos por <b>Interrapidísimo</b> a toda Colombia. Puedes recibir en tu casa o recogerlo en una oficina de Interrapidísimo. El costo del envío se confirma por WhatsApp según tu ciudad.</p>'+
  '<div class="fld"><label for="fn">Nombre</label><input id="fn" autocomplete="name" value="'+esc(f.n||'')+'"></div>'+
  '<div class="fld"><label for="ft">Celular</label><input id="ft" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" value="'+esc(f.t||'')+'"></div>'+
  '<div class="fld"><label for="fe">Correo</label><input id="fe" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@gmail.com" value="'+esc(f.e||'')+'"></div>'+
